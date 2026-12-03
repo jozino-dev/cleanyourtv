@@ -8,6 +8,8 @@
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Fork philips-oled818 only: Weather.java reads Open-Meteo while Home is on screen. Upstream has no network. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <!-- Needed since Android 10 to read the Wi-Fi network name for the network pill. Never requested at
          runtime: build-and-install grants it with pm grant, so lint's Android 12 "ask for COARSE with
@@ -68,6 +70,10 @@
         <!-- Coocaa OS sources for the Inputs menu (coocaa_sources); see CoocaaSources. -->
         <provider android:authorities="com.skyworth.tv.provider" />
         <provider android:authorities="com.skyworth.tv.sdk.provider" />
+        <!-- Fork philips-oled818: app_banners "pkg:" borrows the disabled YouTube app's banner for SmartTube. -->
+        <package android:name="com.google.android.youtube.tv" />
+        <!-- Fork philips-oled818: the Screensaver tile starts TV Settings' "start screensaver" action. -->
+        <package android:name="com.android.tv.settings" />
     </queries>
 
     <application
@@ -139,6 +145,30 @@
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+        <!-- Fork philips-oled818: the week of name days and the forecast, opened from Home's header. -->
+        <activity
+            android:name=".NamedayActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.TvHome" />
+        <activity
+            android:name=".WallpaperPickerActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.TvHome" />
+        <activity
+            android:name=".DreamNowActivity"
+            android:exported="false"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay" />
+        <activity
+            android:name=".WeatherActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.TvHome" />
         <activity
             android:name=".HomeSettingsActivity"
             android:exported="false"

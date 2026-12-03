@@ -158,4 +158,10 @@
     <string name="clock_format_system">System</string>
     <string name="clock_format_12">12-hour</string>
     <string name="clock_format_24">24-hour</string>
+    <string name="nameday_label">Name day: %1$s</string>
+    <string name="weather_feels">feels like %1$s</string>
+    <string name="screensaver_tile">Screensaver</string>
+    <string name="wallpaper_tile">Wallpaper</string>
+    <string name="wallpaper_auto">Rotate automatically</string>
+    <string name="wallpaper_picker_hint">Pick a picture with the arrows and OK · Back keeps the current one</string>
 </resources>

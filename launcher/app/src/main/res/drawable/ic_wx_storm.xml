@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weather icon, fork philips-oled818. Own drawing, 48x48. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <group android:translateY="-6"><path android:fillColor="#FFB0BEC5" android:pathData="M13,34 L35,34 A7,7 0 0,0 35,20 A10,10 0 0,0 16,17 A9,9 0 0,0 13,34 Z" /></group><path android:fillColor="#FFFFCA28" android:pathData="M26,29 L19,39 L24,39 L21,47 L31,35 L25.5,35 L29,29 Z" />
+</vector>

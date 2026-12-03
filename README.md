@@ -1,3 +1,7 @@
+> **This is a personal fork for a Philips 65OLED818:** Slovak launcher, name days, weather and forecast, wallpaper
+> picker, screensaver tile. What it adds and how it was set up: **[FORK.md](FORK.md)** · po slovensky:
+> **[FORK.sk.md](FORK.sk.md)**. The original project is [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv).
+
 <p align="center">
   <a href="https://cleanyour.tv"><img src="https://raw.githubusercontent.com/Gathin23/cleanyourtv/main/docs/banner.png" alt="CleanYourTV. Your TV, minus the ads. Strip the bloatware from any Android TV or Google TV over Wi-Fi and replace the ad-filled home screen with a clean launcher that looks like an Apple TV. No root, no cable, nothing uninstalled, and a one-line restore." width="800"></a>
 </p>

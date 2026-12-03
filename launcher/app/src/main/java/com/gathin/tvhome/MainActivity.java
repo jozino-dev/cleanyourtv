@@ -194,6 +194,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private TextView shamsiDate;
     /** lunar_date: the lunisolar date under the date line, and the time zone it is computed for. */
     private TextView lunarDate;
+    /** Fork philips-oled818: Slovak name day under the date, and the weather line under the top buttons. */
+    private TextView nameday;
+    private TextView weatherLine;
+    private Weather weather;
     private boolean lunar;
     private int lunarOffset;
     private TextView stats;
@@ -597,6 +601,36 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         lunar = cfg.lunarDate;
         lunarOffset = Lunar.offsetFor(cfg.lunarUtcOffset, Locale.getDefault());
         if (lunar) lunarDate.setVisibility(View.VISIBLE);
+        nameday = findViewById(R.id.nameday);
+        if (getResources().getBoolean(R.bool.show_nameday)) nameday.setVisibility(View.VISIBLE);
+        weatherLine = findViewById(R.id.weather);
+        weather = Weather.create(this, getString(R.string.weather_latitude), getString(R.string.weather_longitude),
+                (text, icon) -> {
+                    if (text == null) {
+                        if (weatherLine.hasFocus() && nameday.getVisibility() == View.VISIBLE) nameday.requestFocus();
+                        else if (weatherLine.hasFocus()) btnInputs.requestFocus();
+                        weatherLine.setVisibility(View.GONE);
+                        return;
+                    }
+                    weatherLine.setText(text);
+                    if (icon != 0) {
+                        android.graphics.drawable.Drawable d = getDrawable(icon);
+                        int size = Math.round(26 * density);
+                        if (d != null) d.setBounds(0, 0, size, size);
+                        weatherLine.setCompoundDrawablesRelative(d, null, null, null);
+                    }
+                    weatherLine.setVisibility(View.VISIBLE);
+                });
+        nameday.setOnClickListener(v -> startActivity(new Intent(this, NamedayActivity.class)));
+        weatherLine.setOnClickListener(v -> startActivity(new Intent(this, WeatherActivity.class)));
+        // On the white focused pill a white cloud would vanish: darken the icon while focused.
+        weatherLine.setOnFocusChangeListener((v, focused) -> {
+            android.graphics.drawable.Drawable d = weatherLine.getCompoundDrawablesRelative()[0];
+            if (d == null) return;
+            if (focused) d.setColorFilter(new android.graphics.PorterDuffColorFilter(0xFF5A6470,
+                    android.graphics.PorterDuff.Mode.MULTIPLY));
+            else d.clearColorFilter();
+        });
         greetingName = cfg.greetingName;
         if (cfg.dateBelowClock) moveDateBelowClock();
         if (cfg.dateBelowClock && cfg.iconOnlyButtons && !cfg.topMenu
@@ -928,9 +962,39 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             int firstButton = btnInputs.getVisibility() == View.VISIBLE ? R.id.btnInputs : firstTopButton().getId();
             int leftButton = rtlMenuBar ? R.id.btnSettings : firstButton;
             int rightButton = rtlMenuBar ? firstButton : R.id.btnSettings;
+            if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT && v.getId() == leftButton && !rtlMenuBar) {
+                // Fork philips-oled818: Left from the first pill reaches the name day, then the weather.
+                View chip = headerChip(nameday) ? nameday : headerChip(weatherLine) ? weatherLine : null;
+                if (chip != null) chip.requestFocus();
+                return true;
+            }
             if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT) return v.getId() == leftButton;
             return keyCode == KeyEvent.KEYCODE_DPAD_RIGHT && v.getId() == rightButton;
         };
+        // Fork philips-oled818: the header chips, stacked left of the pills: the name day above, the weather under the
+        // clock. Up/Down move between them (Down from the weather to the dock), Right goes to the pills.
+        View.OnKeyListener chipKeys = (v, keyCode, event) -> {
+            if (event.getAction() != KeyEvent.ACTION_DOWN) return false;
+            switch (keyCode) {
+                case KeyEvent.KEYCODE_DPAD_UP:
+                    if (v == weatherLine && headerChip(nameday)) nameday.requestFocus();
+                    return true;
+                case KeyEvent.KEYCODE_DPAD_DOWN:
+                    if (v == nameday && headerChip(weatherLine)) weatherLine.requestFocus();
+                    else focusTile(singleRow ? lastFocused : lastFocused % COLUMNS);
+                    return true;
+                case KeyEvent.KEYCODE_DPAD_LEFT:
+                    return true;
+                case KeyEvent.KEYCODE_DPAD_RIGHT:
+                    if (btnInputs.getVisibility() == View.VISIBLE) btnInputs.requestFocus();
+                    else firstTopButton().requestFocus();
+                    return true;
+                default:
+                    return false;
+            }
+        };
+        nameday.setOnKeyListener(chipKeys);
+        weatherLine.setOnKeyListener(chipKeys);
         btnInputs.setOnKeyListener(pillKeys);
         btnWifi.setOnKeyListener(pillKeys);
         btnVpn.setOnKeyListener(pillKeys);
@@ -1109,6 +1173,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         super.onResume();
         resumed = true;
         inFront = true;
+        if (weather != null) weather.start();
         // A festival that started or ended while Home was in the background: rebuild with or without it.
         if (festive != festival.active(LocalDate.now())) {
             recreate();
@@ -1326,6 +1391,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         super.onPause();
         resumed = false;
         inFront = false;
+        if (weather != null) weather.stop();
         // No UP reaches a paused Home, so a vendor-key hold it saw go down would still open its app later.
         // Only Home's own share is dropped: a key service that saw the same DOWN keeps its hold.
         RemoteKeys.release(this);
@@ -2815,6 +2881,18 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         }
         if (shamsi) shamsiDate.setText(Shamsi.today(getResources()));
         if (lunar) lunarDate.setText(Lunar.today(getResources(), lunarOffset));
+        if (nameday != null && nameday.getVisibility() == View.VISIBLE) {
+            String names = Meniny.today();
+            java.util.Calendar c = java.util.Calendar.getInstance();
+            nameday.setText(names.isEmpty()
+                    ? Meniny.holiday(c.get(java.util.Calendar.MONTH) + 1, c.get(java.util.Calendar.DAY_OF_MONTH))
+                    : getString(R.string.nameday_label, names));
+        }
+    }
+
+    /** Fork philips-oled818: a header chip (name day, weather) that the remote can move to. */
+    private static boolean headerChip(View chip) {
+        return chip != null && chip.getVisibility() == View.VISIBLE;
     }
 
     // ---- race-weekend panel (a theme's race_calendar) -----------------------------------------------

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fork philips-oled818: the Wallpaper tile, a framed picture with mountains and a sun. Own drawing, 48x48. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3" android:strokeLineJoin="round"
+        android:pathData="M8,10 L40,10 L40,38 L8,38 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M10,36 L20,23 L27,31 L31,26 L38,36 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M29,18 A3.5,3.5 0 1,0 36,18 A3.5,3.5 0 1,0 29,18 Z" />
+</vector>

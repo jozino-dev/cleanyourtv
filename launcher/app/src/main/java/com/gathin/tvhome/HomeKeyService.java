@@ -288,8 +288,11 @@ public class HomeKeyService extends AccessibilityService {
         }
         if (consumeVolumeKeys && VolumeKeys.handle(this, event)) return true;
         // A scancode entry is more specific than any keycode, so it goes first.
-        if (RemoteKeys.handle(this, event, inFront(appScancodes, frontAppScancodes, event.getScanCode()),
-                holdAppScancodes.get(event.getScanCode()))) return true;
+        String scanTap = inFront(appScancodes, frontAppScancodes, event.getScanCode());
+        if (RemoteKeys.handle(this, event, scanTap, holdAppScancodes.get(event.getScanCode()))) {
+            noteAppKey(event, scanTap);
+            return true;
+        }
         // A keycode app_keys entry with a tap target wins over the Settings keycodes (InputKeyService opens it too, and
         // RemoteKeys answers a press once), but not over a button named in settings_key_scancodes. A hold-only entry
         // leaves the tap to Settings and still runs its hold.
@@ -297,6 +300,7 @@ public class HomeKeyService extends AccessibilityService {
         String tap = inFront(appKeys, frontAppKeys, event.getKeyCode());
         String hold = holdAppKeys.get(event.getKeyCode());
         if ((!settingsKey || (tap != null && !isSettingsScancode(event))) && RemoteKeys.handle(this, event, tap, hold)) {
+            noteAppKey(event, tap);
             return true;
         }
         // The stock launcher handled the remote's Settings button; with it disabled the button does nothing.
@@ -339,9 +343,70 @@ public class HomeKeyService extends AccessibilityService {
         return super.onUnbind(intent);
     }
 
+    // ---- Fork philips-oled818: app buttons whose own app is disabled -------------------------------------------
+    // Philips' GlobalKey starts the button's own app by itself (Prime Video, YouTube) and, with that app disabled,
+    // opens its Play Store page instead, about 20 ms after app_keys started the mapped app. The store then sits on
+    // top, or under the mapped app so that leaving it lands in the store. When a store window comes up within
+    // 3 s of a mapped app button, close it with Back and bring the mapped app to the front again.
+    static final String STORE_PACKAGE = "com.android.vending";
+    static final long STORE_WINDOW_MS = 3000L;
+    /** The store's deep-link trampoline can wait in the background and show its page only once the mapped app is
+     *  left (SmartTube: 10 s later). A store window this late after the button just goes back to Home. */
+    static final long STORE_LATE_MS = 30_000L;
+    private String appKeyTarget;
+    private long appKeyAt;
+
+    private void noteAppKey(KeyEvent event, String target) {
+        // DOWN as well as UP: GlobalKey reacts to the press, so its store window can come before the release.
+        if (target == null) return;
+        String pkg = targetPackage(target);
+        if (pkg == null) return;
+        appKeyTarget = pkg;
+        appKeyAt = SystemClock.uptimeMillis();
+    }
+
+    /** The package of an app_keys target that opens an app, or null for an action, input or guide target. */
+    static String targetPackage(String target) {
+        if (target == null || target.indexOf(':') >= 0 || target.indexOf('.') < 0) return null;
+        int slash = target.indexOf('/');
+        return slash > 0 ? target.substring(0, slash) : target;
+    }
+
+    /** Home first, then the mapped app: the store task ends up under Home, so leaving the app lands on Home. A Back
+     *  was tried first and reached the mapped app instead, which had already come up over the store (Kodi). */
+    private void dismissStoreFor(String pkg) {
+        handler.postDelayed(() -> {
+            openHome();
+            handler.postDelayed(() -> {
+                Intent open = getPackageManager().getLeanbackLaunchIntentForPackage(pkg);
+                if (open == null) open = getPackageManager().getLaunchIntentForPackage(pkg);
+                if (open == null) return;
+                try {
+                    startActivity(open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                } catch (ActivityNotFoundException | SecurityException ignored) {
+                    // the app went away in the meantime
+                }
+            }, 400L);
+        }, 150L);
+    }
+
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
         if (event.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
+        if (appKeyTarget != null && event.getPackageName() != null
+                && STORE_PACKAGE.contentEquals(event.getPackageName())) {
+            String pkg = appKeyTarget;
+            appKeyTarget = null;
+            long since = SystemClock.uptimeMillis() - appKeyAt;
+            if (!STORE_PACKAGE.equals(pkg) && since < STORE_WINDOW_MS) {
+                dismissStoreFor(pkg);
+                return;
+            }
+            if (!STORE_PACKAGE.equals(pkg) && since < STORE_LATE_MS) {
+                handler.postDelayed(this::openHome, 150L);
+                return;
+            }
+        }
         // app_keys "front:" entries: only activities count, so a toast or the volume bar doesn't change the app in front.
         if ((!frontAppKeys.isEmpty() || !frontAppScancodes.isEmpty())
                 && event.getPackageName() != null && event.getClassName() != null) {

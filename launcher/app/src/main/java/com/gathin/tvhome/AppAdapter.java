@@ -192,6 +192,12 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private final boolean cinematic;
     /** Dock order (config.xml dock_apps, or a theme's config.json). */
     private final List<String> favourites;
+    /** Fork philips-oled818: config.xml grid_first, the tiles that follow the dock before the alphabetical rest. */
+    private final List<String> gridFirst;
+    /** Fork philips-oled818: config.xml grid_last, tiles kept at the very end; and the Screensaver tile switch. */
+    private final List<String> gridLast;
+    private final boolean screensaverTile;
+    private final boolean wallpaperTile;
     /** Grid apps fill the dock slots dock_apps leaves free (config.xml, fill_dock). */
     private final boolean fillDock;
     /** Dock apps found at the last reload, and the empty slots after them. */
@@ -227,6 +233,10 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         this.listener = listener;
         this.dockSize = dockSize;
         this.favourites = cfg.dockApps;
+        this.gridFirst = java.util.Arrays.asList(ctx.getResources().getStringArray(R.array.grid_first));
+        this.gridLast = java.util.Arrays.asList(ctx.getResources().getStringArray(R.array.grid_last));
+        this.screensaverTile = ctx.getResources().getBoolean(R.bool.screensaver_tile);
+        this.wallpaperTile = ctx.getResources().getBoolean(R.bool.wallpaper_tile);
         this.fillDock = cfg.fillDock;
         this.hidden = new HashSet<>(cfg.hiddenApps);
         this.libraryPreload = new HashSet<>(cfg.libraryApps);
@@ -311,6 +321,17 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 fresh.add(new Entry(label, component, banner, icon));
             }
         }
+        // Fork philips-oled818: the Screensaver tile (config.xml screensaver_tile), placed like any app by grid_first.
+        if (wallpaperTile && !hidden.contains(ctx.getPackageName())) {
+            fresh.add(new Entry(ctx.getString(R.string.wallpaper_tile),
+                    new ComponentName(ctx, WallpaperPickerActivity.class), null,
+                    ctx.getDrawable(R.drawable.ic_wallpaper_tile)));
+        }
+        if (screensaverTile && !hidden.contains(ctx.getPackageName())) {
+            fresh.add(new Entry(ctx.getString(R.string.screensaver_tile),
+                    new ComponentName(ctx, DreamNowActivity.class), null,
+                    ctx.getDrawable(R.drawable.ic_screensaver_tile)));
+        }
         Collections.sort(fresh, (a, b) -> {
             // The owner's own order first; tiles it does not know (new installs) follow by the rule below.
             int saved = Order.compare(savedRanks, a.component.flattenToShortString(), b.component.flattenToShortString());
@@ -320,6 +341,20 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 if (fa < 0) return 1;
                 if (fb < 0) return -1;
                 return Integer.compare(fa, fb);
+            }
+            // Fork philips-oled818: grid_first, the grid tiles right after the dock, in that order.
+            int ga = gridIndex(gridFirst, a), gb = gridIndex(gridFirst, b);
+            if (ga >= 0 || gb >= 0) {
+                if (ga < 0) return 1;
+                if (gb < 0) return -1;
+                return Integer.compare(ga, gb);
+            }
+            // ... and grid_last, the tiles that come after everything else, in that order.
+            int la = gridIndex(gridLast, a), lb = gridIndex(gridLast, b);
+            if (la >= 0 || lb >= 0) {
+                if (la < 0) return -1;
+                if (lb < 0) return 1;
+                return Integer.compare(la, lb);
             }
             // Cards come right after the configured dock apps, before the alphabetical grid.
             boolean ca = a.kind == Entry.CARD, cb = b.kind == Entry.CARD;
@@ -357,7 +392,28 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     }
 
     /** A banner_* drawable bundled with the launcher, or null for none or a name that is not one. */
+    /** Fork philips-oled818: a tile's place in grid_first / grid_last, by "package/.Activity" first, then package. */
+    private static int gridIndex(List<String> list, Entry e) {
+        int byComponent = list.indexOf(e.component.flattenToShortString());
+        return byComponent >= 0 ? byComponent : list.indexOf(e.pkg);
+    }
+
     private Drawable bundledBanner(String name) {
+        // Fork philips-oled818: "pkg:<package>" borrows that app's banner, even while the app is disabled (the
+        // YouTube artwork on the SmartTube tile).
+        if (name != null && name.startsWith("pkg:")) {
+            try {
+                PackageManager pm = ctx.getPackageManager();
+                android.content.pm.ApplicationInfo info = pm.getApplicationInfo(name.substring(4),
+                        PackageManager.MATCH_DISABLED_COMPONENTS);
+                if (info.banner == 0) return null;
+                Resources resources = pm.getResourcesForApplication(info);
+                int density = Math.max(DisplayMetrics.DENSITY_XHIGH, ctx.getResources().getDisplayMetrics().densityDpi);
+                return resources.getDrawableForDensity(info.banner, density, null);
+            } catch (PackageManager.NameNotFoundException | Resources.NotFoundException gone) {
+                return null;
+            }
+        }
         if (name == null || !name.startsWith("banner_")) return null;
         int id = ctx.getResources().getIdentifier(name, "drawable", ctx.getPackageName());
         return id != 0 ? ctx.getDrawable(id) : null;
@@ -494,6 +550,10 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         if (uniformTiles && e.banner == null) {
             if (e.backdrop == null) e.backdrop = backdrop(e.icon, ambientColorAt(position));
             h.card.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, e.backdrop));
+        }
+        // Fork philips-oled818: the launcher's own tiles (Wallpaper, Screensaver) are frosted glass, not a dark card.
+        if (e.banner == null && ctx.getPackageName().equals(e.pkg)) {
+            h.card.setBackground(new GlassTile(ctx.getResources().getDisplayMetrics().density));
         }
         if (e.banner != null) {
             h.icon.setImageDrawable(null);
@@ -893,6 +953,27 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         hsv[1] = Math.min(1f, hsv[1] * 1.1f);
         hsv[2] = Math.max(0.5f, hsv[2]);
         return Color.HSVToColor(hsv);
+    }
+
+    /**
+     * Fork philips-oled818: the frosted glass behind the launcher's own tiles, like the top pills and the glass dock.
+     * Its corners follow cornerRadius for the tile's width, the same shape the card is clipped to and the focus
+     * highlight is drawn with; a fixed 16dp came out rounder than the other tiles at 6 columns.
+     */
+    static final class GlassTile extends GradientDrawable {
+        private final float density;
+
+        GlassTile(float density) {
+            super(Orientation.TOP_BOTTOM, new int[] {0x38FFFFFF, 0x1AFFFFFF});
+            this.density = density;
+            setStroke(Math.max(1, Math.round(density)), 0x40FFFFFF);
+        }
+
+        @Override
+        protected void onBoundsChange(android.graphics.Rect bounds) {
+            setCornerRadius(cornerRadius(bounds.width(), density));
+            super.onBoundsChange(bounds);
+        }
     }
 
     /** Corner radius for a tile of this width: 16dp at the design width, proportionally less when smaller. */

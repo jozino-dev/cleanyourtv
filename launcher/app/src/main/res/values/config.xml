@@ -18,10 +18,12 @@
 
     <!-- Apps pinned to the dock row at the bottom, in this order. Missing apps are skipped. -->
     <string-array name="dock_apps">
+        <item>org.xbmc.kodi</item>
         <item>com.netflix.ninja</item>
-        <item>com.amazon.amazonvideo.livingroom</item>
-        <item>com.google.android.youtube.tv</item>
-        <item>in.startv.hotstar</item>
+        <item>org.smarttube.stable</item>
+        <item>com.myiptvonline.implayer</item>
+        <item>com.spotify.tv.android</item>
+        <item>tv.twitch.android.app</item>
     </string-array>
     <!-- With fewer dock_apps than columns (or a dock app that is not installed), the free dock slots take
          the first grid apps, so the dock never shows a gap. false leaves them empty (#162); a theme can
@@ -30,12 +32,12 @@
 
     <!-- Apps never shown as tiles (e.g. the Live TV app, which the Inputs menu already covers). -->
     <string-array name="hidden_apps">
-        <item>com.mediatek.wwtv.tvcenter</item>
-        <item>com.mitv.gallery</item>
+        <item>org.droidtv.playtv</item>
+        <item>org.droidtv.demome</item>
     </string-array>
 
     <!-- The TV's Live TV / tuner app, offered at the end of the Inputs menu. Leave empty to omit. -->
-    <string name="live_tv_package" translatable="false">com.mediatek.wwtv.tvcenter</string>
+    <string name="live_tv_package" translatable="false">org.droidtv.playtv</string>
 
     <!-- Open the Live TV app above the first time Home comes up after the TV is switched on, for sets that are
          mostly used for broadcast TV. Once per boot: Home after that stays Home. Can also be set with
@@ -89,10 +91,15 @@
 
     <!-- A tile's name instead of the app's own: "package=Name". It also shows above the dock. -->
     <string-array name="app_labels">
+        <!-- Philips 65OLED818: SmartTube shown as YouTube, the name the family knows -->
+        <item>org.smarttube.stable=YouTube</item>
     </string-array>
     <!-- A tile's artwork instead of the app's banner: "package=drawable", a banner_* drawable bundled with the
          launcher (res/drawable). banner_tv is a magenta field with the Live TV glyph. -->
     <string-array name="app_banners">
+        <!-- Fork philips-oled818: "pkg:<package>" borrows another installed app's banner, here the (disabled)
+             YouTube app's for SmartTube. -->
+        <item>org.smarttube.stable=pkg:com.google.android.youtube.tv</item>
     </string-array>
 
     <!-- TVs with no TvInputManager have no HDMI list to read, but their own source-selection panel
@@ -150,7 +157,7 @@
          once, a press or hold within those 4 s repeats as usual, and the remote buttons below work again once the
          pause ends. With gamepad_passthrough on too, filtering stays off while a gamepad is connected. A theme can
          set it ("volume_pauses_filter"). -->
-    <bool name="volume_pauses_filter">false</bool>
+    <bool name="volume_pauses_filter">true</bool>
 
     <!-- true: Channel Up/Down do nothing while Home is in front. Unhandled, they open the TV's Live TV app (Sony
          BRAVIA, Android 9: com.sony.dtv.tvx), which is a stray press on a set nobody watches broadcast on. Inside any
@@ -249,13 +256,18 @@
          where the firmware hands KEYCODE_GUIDE (172) to the stock launcher and no app ever receives it. Leave empty
          to omit. -->
     <string-array name="app_keys" translatable="false">
+        <!-- Philips 65OLED818: YouTube button (keycode 781, scan 776) to SmartTube, Apps button (813, scan 779) to Home -->
+        <item>781:org.smarttube.stable</item>
+        <item>813:com.gathin.tvhome</item>
+        <!-- Prime Video button (keycode 788, scan 774) to Kodi; Prime Video is disabled -->
+        <item>788:org.xbmc.kodi</item>
     </string-array>
 
     <!-- Package of the stock launcher, for TVs whose firmware turns it back on after it was disabled. XGIMI's
          com.xgimi.xrmservice does, on every one of its remote keys, power included (docs/TROUBLESHOOTING.md).
          Whenever that launcher's home screen comes up anyway, HomeKeyService (HOME_KEY_SERVICE=1) sends the TV
          straight back here. A theme's config.json can set it too. Leave empty to omit. -->
-    <string name="stock_home_redirect" translatable="false"></string>
+    <string name="stock_home_redirect" translatable="false">com.google.android.apps.tv.launcherx</string>
 
     <!-- For TVs whose firmware opens the Live TV app (live_tv_package) by itself at every power-on, with no setting
          to change it (Changhong / Homwee boards start com.mediatek.wwtv.tvcenter from its own boot receiver, which
@@ -267,7 +279,7 @@
     <!-- Home at every power-on, whatever the firmware put in front (the last HDMI input, Live TV or an app),
          for TVs that come back to the last source, like Philips. Needs HOME_KEY_SERVICE=1; a key pressed first
          wins. Ignored with boot_to_live_tv or an Open on start app. Can also be set with "power_on_home_always". -->
-    <bool name="power_on_home_always">false</bool>
+    <bool name="power_on_home_always">true</bool>
 
     <!-- Every press of the remote's Home button opens this launcher, a held one too. Android turns a Home press held
          past the long-press timeout (400 ms) into its long-press action; on Android TV that is ALL_APPS, sent to the
@@ -276,7 +288,50 @@
          there. HomeKeyService (HOME_KEY_SERVICE=1) then takes the Home key itself and opens Home on release. Needs
          key_filter, so held keys such as Volume Up/Down stop repeating (confirmed on that Philips; single presses
          still step). A theme's config.json can set it too. Off by default. -->
-    <bool name="home_long_press_home">false</bool>
+    <bool name="home_long_press_home">true</bool>
+
+    <!-- Fork philips-oled818: the Slovak name day under the date (offline, Meniny.java). -->
+    <bool name="show_nameday">true</bool>
+    <!-- Fork philips-oled818: current weather under the top buttons from Open-Meteo for this place (only these
+         coordinates are sent). Empty: off, and the launcher never goes online. Bratislava-Petržalka. -->
+    <string name="weather_latitude" translatable="false">48.1100</string>
+    <string name="weather_longitude" translatable="false">17.1100</string>
+    <!-- Fork philips-oled818: the places of the forecast screen (OK on the weather line), "Name|latitude|longitude",
+         the first one shown first. -->
+    <string-array name="weather_places" translatable="false">
+        <item>Petržalka|48.1100|17.1100</item>
+        <item>Rusovce|48.0550|17.1446</item>
+        <item>Hurbanova Ves|48.1529|17.4414</item>
+        <item>Dubník|47.9581|18.4119</item>
+        <item>Žilina|49.2232|18.7394</item>
+        <item>Banská Bystrica|48.7363|19.1462</item>
+        <item>Štrbské Pleso|49.1191|20.0613</item>
+        <item>Košice|48.7164|21.2611</item>
+    </string-array>
+    <!-- Fork philips-oled818: grid tiles right after the dock, in this order; the rest follow alphabetically. A
+         reorder made on the TV (hold OK > Move) still wins. -->
+    <string-array name="grid_first" translatable="false">
+        <!-- second row: this launcher's own Wallpaper and Screensaver tiles, then apps -->
+        <item>com.gathin.tvhome/.WallpaperPickerActivity</item>
+        <item>com.gathin.tvhome/.DreamNowActivity</item>
+        <item>com.vewd.core.browser</item>
+        <item>com.android.vending</item>
+        <item>com.valvesoftware.steamlink</item>
+        <item>org.droidtv.contentexplorer</item>
+        <item>org.droidtv.aurora</item>
+        <!-- third row: TV program, Mimi, Settings; Help comes last (grid_last) -->
+        <item>org.droidtv.channels</item>
+        <item>io.mimi.tvapp</item>
+        <item>com.android.tv.settings</item>
+    </string-array>
+    <!-- Fork philips-oled818: tiles at the very end of the grid, in this order (Philips Help). -->
+    <string-array name="grid_last" translatable="false">
+        <item>org.droidtv.eum</item>
+    </string-array>
+    <!-- Fork philips-oled818: a Screensaver tile that starts the screensaver chosen in the TV's settings. -->
+    <bool name="screensaver_tile">true</bool>
+    <!-- Fork philips-oled818: a Wallpaper tile that shows the theme's wallpapers as previews to pick one. -->
+    <bool name="wallpaper_tile">true</bool>
 
     <!-- Show the Solar Hijri (Shamsi) date used in Iran and Afghanistan, e.g. "27 Mehr 1405", above the
          Gregorian date. -->
@@ -324,7 +379,7 @@
     <!-- The dock band as light frosted glass, like the Inputs, Wi-Fi and Settings pills, so a sky or wallpaper shows
          through it. false (the default) keeps the solid near-black band, or the cinematic shelf's dark glass. Can
          also be set with "dock_glass": true in a theme's config.json. -->
-    <bool name="dock_glass">false</bool>
+    <bool name="dock_glass">true</bool>
     <!-- Draw the dock band and its edge. false leaves the tiles floating on the wallpaper (config.xml dock_band). -->
     <bool name="dock_band">true</bool>
     <!-- Every app in one row: the dock apps first, the rest after them, and the row scrolls sideways when focus
@@ -425,7 +480,7 @@
 
     <!-- Tiles per row in the grid; the dock always has this many slots. Tiles are 180dp wide at 4 columns and
          shrink to fit from 5 up (about 144dp at 5, 117dp at 6 on a 1080p TV). -->
-    <integer name="columns">4</integer>
+    <integer name="columns">6</integer>
 
     <!-- Basic motion is on; advanced effects are opt-in in the launcher's own Settings screen. -->
     <bool name="animations">true</bool>
