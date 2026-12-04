@@ -67,6 +67,11 @@ public class WeatherActivity extends Activity {
     private TextView footer;
 
     @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(LauncherLocale.wrap(base));   // the launcher's language
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         density = getResources().getDisplayMetrics().density;
@@ -88,7 +93,12 @@ public class WeatherActivity extends Activity {
             tab.setBackgroundResource(R.drawable.chip_bg);
             tab.setPadding(dp(14), dp(6), dp(14), dp(6));
             tab.setFocusable(true);
+            tab.setClickable(true);
             int index = i;
+            tab.setOnClickListener(v -> {
+                main.removeCallbacksAndMessages(null);
+                load(index, true);
+            });
             tab.setOnFocusChangeListener((v, focused) -> {
                 if (focused) {
                     main.removeCallbacksAndMessages(null);
@@ -104,7 +114,12 @@ public class WeatherActivity extends Activity {
             tabRow.addView(tab, lp);
             tabs.add(tab);
         }
-        root.addView(tabRow);
+        // Scrolls sideways once the places no longer fit (they are edited in Launcher settings).
+        android.widget.HorizontalScrollView tabScroll = new android.widget.HorizontalScrollView(this);
+        tabScroll.setHorizontalScrollBarEnabled(false);
+        tabScroll.setClipToPadding(false);
+        tabScroll.addView(tabRow);
+        root.addView(tabScroll);
 
         status = text("", 18, regular, 0xA6FFFFFF);
         status.setPadding(0, dp(40), 0, 0);
@@ -140,10 +155,10 @@ public class WeatherActivity extends Activity {
         now.addView(nowSun);
         content.addView(now);
 
-        content.addView(label("Nasledujúcich 24 hodín"));
+        content.addView(label(getString(R.string.wx_next_24)));
         hours = row();
         content.addView(hours, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(104)));
-        content.addView(label("Ďalšie dni"));
+        content.addView(label(getString(R.string.wx_next_days)));
         days = row();
         content.addView(days, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(128)));
 
@@ -153,32 +168,30 @@ public class WeatherActivity extends Activity {
 
         setContentView(root);
         if (tabs.isEmpty()) {
-            status.setText("Žiadne miesto: nastavte weather_places v config.xml.");
+            status.setText(R.string.wx_no_places);
         } else {
             tabs.get(0).requestFocus();
             load(0);
         }
     }
 
+    /** The places edited in Launcher settings (ForkPrefs), config.xml's weather_places until then. */
     private void readPlaces() {
-        for (String item : getResources().getStringArray(R.array.weather_places)) {
-            String[] p = item.split("\\|");
-            if (p.length != 3) continue;
-            try {
-                places.add(new Place(p[0].trim(), Double.parseDouble(p[1].trim()), Double.parseDouble(p[2].trim())));
-            } catch (NumberFormatException skip) {
-                // a malformed entry is left out
-            }
-        }
+        for (ForkPrefs.Place p : ForkPrefs.places(this)) places.add(new Place(p.name, p.lat, p.lon));
     }
 
     private void load(int index) {
-        if (index == shown) return;
+        load(index, false);
+    }
+
+    /** force: read again even if this place is on screen ("Refresh now", OK on the focused place). */
+    private void load(int index, boolean force) {
+        if (index == shown && !force) return;
         shown = index;
         for (int i = 0; i < tabs.size(); i++) tabs.get(i).setAlpha(i == index ? 1f : 0.55f);
         int id = ++request;
         Place place = places.get(index);
-        status.setText("Načítavam " + place.name + "…");
+        status.setText(getString(R.string.wx_loading, place.name));
         status.setVisibility(View.VISIBLE);
         content.setVisibility(View.GONE);
         String url = String.format(Locale.US, "https://api.open-meteo.com/v1/forecast?latitude=%.4f&longitude=%.4f"
@@ -198,7 +211,7 @@ public class WeatherActivity extends Activity {
             main.post(() -> {
                 if (id != request || isFinishing()) return;
                 if (done == null) {
-                    status.setText("Počasie sa nepodarilo načítať. Skontrolujte pripojenie k internetu.");
+                    status.setText(R.string.wx_failed);
                     return;
                 }
                 try {
@@ -206,7 +219,7 @@ public class WeatherActivity extends Activity {
                     status.setVisibility(View.GONE);
                     content.setVisibility(View.VISIBLE);
                 } catch (Exception bad) {
-                    status.setText("Odpoveď servera sa nedá prečítať.");
+                    status.setText(R.string.wx_bad_reply);
                 }
             });
         }, "weather-detail").start();
@@ -218,16 +231,16 @@ public class WeatherActivity extends Activity {
         int code = now.optInt("weather_code", -1);
         nowIcon.setImageResource(Weather.icon(code, now.optInt("is_day", 1) == 1));
         nowTemp.setText(Math.round(now.getDouble("temperature_2m")) + "°");
-        nowSky.setText(Weather.sky(code));
-        nowFeels.setText("Pocitovo " + Math.round(now.getDouble("apparent_temperature")) + " °C");
-        nowDetails.setText(String.format(locale, "Vlhkosť %d %%  ·  Vietor %d km/h  ·  Zrážky %.1f mm",
+        nowSky.setText(Weather.sky(this, code));
+        nowFeels.setText(getString(R.string.wx_feels, (int) Math.round(now.getDouble("apparent_temperature"))));
+        nowDetails.setText(String.format(locale, getString(R.string.wx_details),
                 now.optInt("relative_humidity_2m"), Math.round(now.optDouble("wind_speed_10m", 0)),
                 now.optDouble("precipitation", 0)));
 
         JSONObject daily = json.getJSONObject("daily");
         JSONArray rise = daily.getJSONArray("sunrise");
         JSONArray set = daily.getJSONArray("sunset");
-        nowSun.setText("Východ " + clock(rise.getString(0)) + "\nZápad " + clock(set.getString(0)));
+        nowSun.setText(getString(R.string.wx_sun, clock(rise.getString(0)), clock(set.getString(0))));
 
         // 24 hours in 3-hour steps, from the hour that is now
         hours.removeAllViews();
@@ -240,7 +253,7 @@ public class WeatherActivity extends Activity {
             int i = start + k * 3;
             if (i >= times.length()) break;
             double rain = hourly.getJSONArray("precipitation").optDouble(i, 0);
-            hours.addView(card(k == 0 ? "Teraz" : clock(times.getString(i)), null,
+            hours.addView(card(k == 0 ? getString(R.string.wx_now) : clock(times.getString(i)), null,
                     Weather.icon(hourly.getJSONArray("weather_code").optInt(i, -1),
                             hourly.getJSONArray("is_day").optInt(i, 1) == 1),
                     Math.round(hourly.getJSONArray("temperature_2m").optDouble(i, 0)) + "°",
@@ -253,7 +266,7 @@ public class WeatherActivity extends Activity {
         for (int i = 0; i < dates.length() && i < 7; i++) {
             if (daily.getJSONArray("temperature_2m_max").isNull(i)) break;
             LocalDate date = LocalDate.parse(dates.getString(i));
-            String name = i == 0 ? "Dnes" : i == 1 ? "Zajtra"
+            String name = i == 0 ? getString(R.string.wx_today) : i == 1 ? getString(R.string.wx_tomorrow)
                     : date.getDayOfWeek().getDisplayName(TextStyle.FULL, locale);
             double rain = daily.getJSONArray("precipitation_sum").optDouble(i, 0);
             days.addView(card(name, date.getDayOfMonth() + ". " + date.getMonthValue() + ".",
@@ -262,8 +275,8 @@ public class WeatherActivity extends Activity {
                             + Math.round(daily.getJSONArray("temperature_2m_min").getDouble(i)) + "°",
                     rain >= 0.1 ? String.format(locale, "%.1f mm", rain) : "", 38), weight(i < 6));
         }
-        footer.setText("Open-Meteo · model ICON (DWD) · aktualizované "
-                + LocalTime.now().withSecond(0).withNano(0));
+        footer.setText(getString(R.string.wx_footer, LocalTime.now().withSecond(0).withNano(0).toString())
+                + "  ·  " + getString(R.string.weather_refresh_hint));
     }
 
     private LinearLayout card(String top, String sub, int icon, String temp, String rain, int iconDp) {

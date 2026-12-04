@@ -34,6 +34,8 @@ final class Weather {
     private static final long RETRY_MS = 3 * 60_000L;
     private static final long STALE_MS = 2 * 60 * 60_000L;
 
+    /** Home's own context, wrapped in the launcher's language, for the condition words. */
+    private final Context context;
     private final ConnectivityManager cm;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final String url;
@@ -50,6 +52,7 @@ final class Weather {
     private final Runnable refresh = this::refresh;
 
     private Weather(Context context, double lat, double lon, Listener listener) {
+        this.context = context;
         this.cm = context.getSystemService(ConnectivityManager.class);
         this.listener = listener;
         this.feelsFormat = context.getString(R.string.weather_feels);
@@ -59,7 +62,7 @@ final class Weather {
                 lat, lon);
     }
 
-    /** Null when no place is configured (weather_latitude / weather_longitude empty or not numbers). */
+    /** Null when the place's coordinates are empty or not numbers. */
     static Weather create(Context context, String lat, String lon, Listener listener) {
         if (lat == null || lon == null || lat.trim().isEmpty() || lon.trim().isEmpty()) return null;
         try {
@@ -175,35 +178,40 @@ final class Weather {
         long feels = Math.round(now.getDouble("apparent_temperature"));
         long max = Math.round(daily.getJSONArray("temperature_2m_max").getDouble(0));
         long min = Math.round(daily.getJSONArray("temperature_2m_min").getDouble(0));
-        String sky = sky(now.optInt("weather_code", -1));
+        String sky = sky(context, now.optInt("weather_code", -1));
         return temp + " °C  " + (sky.isEmpty() ? "" : sky + "  ") + "·  " + String.format(feelsFormat, feels + " °C")
                 + "  ·  " + max + "° / " + min + "°";
     }
 
-    /** WMO weather codes as Open-Meteo reports them, in Slovak. */
-    static String sky(int code) {
+    /** WMO weather codes as Open-Meteo reports them, in the launcher's language; "" for an unknown code. */
+    static String sky(Context ctx, int code) {
+        int res = skyRes(code);
+        return res == 0 ? "" : ctx.getString(res);
+    }
+
+    static int skyRes(int code) {
         switch (code) {
-            case 0: return "Jasno";
-            case 1: return "Prevažne jasno";
-            case 2: return "Polojasno";
-            case 3: return "Zamračené";
-            case 45: case 48: return "Hmla";
-            case 51: case 53: case 55: return "Mrholenie";
-            case 56: case 57: return "Mrznúce mrholenie";
-            case 61: return "Slabý dážď";
-            case 63: return "Dážď";
-            case 65: return "Silný dážď";
-            case 66: case 67: return "Mrznúci dážď";
-            case 71: return "Slabé sneženie";
-            case 73: return "Sneženie";
-            case 75: return "Silné sneženie";
-            case 77: return "Snehové zrná";
-            case 80: case 81: return "Prehánky";
-            case 82: return "Silné prehánky";
-            case 85: case 86: return "Snehové prehánky";
-            case 95: return "Búrka";
-            case 96: case 99: return "Búrka s krúpami";
-            default: return "";
+            case 0: return R.string.sky_clear;
+            case 1: return R.string.sky_mainly_clear;
+            case 2: return R.string.sky_partly;
+            case 3: return R.string.sky_overcast;
+            case 45: case 48: return R.string.sky_fog;
+            case 51: case 53: case 55: return R.string.sky_drizzle;
+            case 56: case 57: return R.string.sky_freezing_drizzle;
+            case 61: return R.string.sky_light_rain;
+            case 63: return R.string.sky_rain;
+            case 65: return R.string.sky_heavy_rain;
+            case 66: case 67: return R.string.sky_freezing_rain;
+            case 71: return R.string.sky_light_snow;
+            case 73: return R.string.sky_snow;
+            case 75: return R.string.sky_heavy_snow;
+            case 77: return R.string.sky_snow_grains;
+            case 80: case 81: return R.string.sky_showers;
+            case 82: return R.string.sky_heavy_showers;
+            case 85: case 86: return R.string.sky_snow_showers;
+            case 95: return R.string.sky_storm;
+            case 96: case 99: return R.string.sky_storm_hail;
+            default: return 0;
         }
     }
 

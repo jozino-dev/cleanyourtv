@@ -39,6 +39,10 @@ public final class LauncherSettingsActivity extends Activity {
     private TextView advancedChoice;
     private TextView followThemeChoice;
     private TextView openOnStartChoice;
+    private TextView namedayChoice;
+    private TextView weatherChoice;
+    private TextView placesChoice;
+    private TextView languageChoice;
     private int columns;
     private int rowsBelowDock;
     private int dockOpacity;
@@ -168,6 +172,32 @@ public final class LauncherSettingsActivity extends Activity {
             changed();
             refresh();
         });
+        // Fork philips-oled818: name days, weather, forecast places, language, version.
+        namedayChoice = findViewById(R.id.namedayChoice);
+        namedayChoice.setOnClickListener(v -> {
+            ForkPrefs.put(this, ForkPrefs.NAMEDAY, !ForkPrefs.nameday(this));
+            setResult(RESULT_OK);
+            refresh();
+        });
+        weatherChoice = findViewById(R.id.weatherChoice);
+        weatherChoice.setOnClickListener(v -> {
+            ForkPrefs.put(this, ForkPrefs.WEATHER, !ForkPrefs.weather(this));
+            setResult(RESULT_OK);
+            refresh();
+        });
+        placesChoice = findViewById(R.id.placesChoice);
+        placesChoice.setOnClickListener(v -> startActivity(new Intent(this, WeatherPlacesActivity.class)));
+        languageChoice = findViewById(R.id.languageChoice);
+        languageChoice.setOnClickListener(v -> showLanguagePicker());
+        TextView version = findViewById(R.id.versionText);
+        try {
+            android.content.pm.PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            long code = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P
+                    ? info.getLongVersionCode() : versionCodeOld(info);
+            version.setText(getString(R.string.version_label, info.versionName, code));
+        } catch (PackageManager.NameNotFoundException impossible) {
+            version.setVisibility(View.GONE);
+        }
         findViewById(R.id.defaultHomeChoice).setOnClickListener(v ->
                 open(new Intent(this, HomeSettingsActivity.class)));
         findViewById(R.id.tvSettingsChoice).setOnClickListener(v ->
@@ -214,6 +244,39 @@ public final class LauncherSettingsActivity extends Activity {
                     choices.edit().remove(Config.WALLPAPER_CHOICE_KEY).apply();
                     changed();
                     refresh();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    @SuppressWarnings("deprecation")
+    private static long versionCodeOld(android.content.pm.PackageInfo info) {
+        return info.versionCode;
+    }
+
+    /** Fork philips-oled818: the launcher's language, the TV's or one it is translated into. Rebuilds this screen. */
+    private void showLanguagePicker() {
+        String[] tags = new String[ForkPrefs.LANGUAGES.length + 1];
+        String[] labels = new String[tags.length];
+        tags[0] = "";
+        labels[0] = getString(R.string.language_tv);
+        for (int i = 0; i < ForkPrefs.LANGUAGES.length; i++) {
+            tags[i + 1] = ForkPrefs.LANGUAGES[i];
+            java.util.Locale l = java.util.Locale.forLanguageTag(ForkPrefs.LANGUAGES[i]);
+            String name = l.getDisplayLanguage(l);
+            labels[i + 1] = name.isEmpty() ? name : Character.toUpperCase(name.charAt(0)) + name.substring(1);
+        }
+        String current = ForkPrefs.locale(this);
+        int checked = 0;
+        for (int i = 0; i < tags.length; i++) if (tags[i].equals(current)) checked = i;
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.language_label)
+                .setSingleChoiceItems(labels, checked, (dialog, which) -> {
+                    dialog.dismiss();
+                    if (tags[which].equals(current)) return;
+                    ForkPrefs.putLocale(this, tags[which]);
+                    setResult(RESULT_OK);
+                    recreate();   // this screen in the new language too
                 })
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
@@ -292,6 +355,13 @@ public final class LauncherSettingsActivity extends Activity {
         refresh();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Back from the forecast places editor: its count may have changed.
+        if (placesChoice != null) refresh();
+    }
+
     private void refresh() {
         for (int i = 0; i < columnChoices.length; i++) {
             columnChoices[i].setSelected(columns == i + 4);
@@ -305,6 +375,22 @@ public final class LauncherSettingsActivity extends Activity {
         for (int i = 0; i < clockChoices.length; i++) {
             clockChoices[i].setSelected(CLOCK_FORMATS[i].equals(clockFormat));
         }
+        namedayChoice.setText(getString(R.string.nameday_state,
+                getString(ForkPrefs.nameday(this) ? R.string.on : R.string.off)));
+        weatherChoice.setText(getString(R.string.weather_state,
+                getString(ForkPrefs.weather(this) ? R.string.on : R.string.off)));
+        int places = ForkPrefs.places(this).size();
+        placesChoice.setText(getString(R.string.places_state, places));
+        String tag = ForkPrefs.locale(this);
+        String language;
+        if (tag == null || tag.isEmpty()) {
+            language = getString(R.string.language_tv);
+        } else {
+            java.util.Locale l = java.util.Locale.forLanguageTag(tag);
+            String n = l.getDisplayLanguage(l);
+            language = n.isEmpty() ? tag : Character.toUpperCase(n.charAt(0)) + n.substring(1);
+        }
+        languageChoice.setText(getString(R.string.language_state, language));
         animationsChoice.setText(getString(R.string.animations_state,
                 getString(animations ? R.string.on : R.string.off)));
         advancedChoice.setText(getString(R.string.advanced_effects_state,

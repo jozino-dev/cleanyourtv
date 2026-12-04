@@ -32,6 +32,11 @@ public class NamedayActivity extends Activity {
     private float density;
 
     @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(LauncherLocale.wrap(base));   // the launcher's language
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         density = getResources().getDisplayMetrics().density;
@@ -44,7 +49,7 @@ public class NamedayActivity extends Activity {
         root.setBackgroundColor(Color.BLACK);
         root.setPadding(dp(56), dp(40), dp(56), dp(32));
 
-        TextView title = text("Meniny", 40, light, 0xFFFFFFFF);
+        TextView title = text(getString(R.string.nd_title), 40, light, 0xFFFFFFFF);
         root.addView(title);
         range = text("", 16, regular, 0xA6FFFFFF);
         range.setLetterSpacing(0.08f);
@@ -55,7 +60,7 @@ public class NamedayActivity extends Activity {
         week.setOrientation(LinearLayout.HORIZONTAL);
         root.addView(week, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        TextView hint = text("◀ ▶  predchádzajúci / ďalší týždeň    ·    OK  tento týždeň    ·    Späť  zavrieť",
+        TextView hint = text(getString(R.string.nd_hint),
                 14, regular, 0x80FFFFFF);
         hint.setPadding(0, dp(24), 0, 0);
         root.addView(hint);
@@ -112,7 +117,7 @@ public class NamedayActivity extends Activity {
                 }
             }
             if (isToday) {
-                TextView badge = text("DNES", 12, medium, 0xFF111111);
+                TextView badge = text(getString(R.string.nd_today), 12, medium, 0xFF111111);
                 badge.setLetterSpacing(0.12f);
                 GradientDrawable pill = new GradientDrawable();
                 pill.setCornerRadius(dp(10));

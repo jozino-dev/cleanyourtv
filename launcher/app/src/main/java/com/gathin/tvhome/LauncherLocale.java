@@ -25,8 +25,14 @@ final class LauncherLocale {
 
     /** base with the configured language, or base itself when locale is off. */
     static Context wrap(Context base) {
-        Locale locale = parse(Config.load(base).locale);
-        if (locale == null) return base;
+        // Fork philips-oled818: a language picked in Launcher settings wins over config.xml; "" there means the TV's.
+        String chosen = ForkPrefs.locale(base);
+        Locale locale = parse(chosen != null ? chosen : Config.load(base).locale);
+        if (locale == null) {
+            // Back to the TV's language after another was picked in this process: the default locale was set below.
+            Locale.setDefault(android.content.res.Resources.getSystem().getConfiguration().getLocales().get(0));
+            return base;
+        }
         // Formatters that take no Context (the clock's date, the lunar line) follow the default locale.
         Locale.setDefault(locale);
         Configuration c = new Configuration(base.getResources().getConfiguration());

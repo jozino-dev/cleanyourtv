@@ -291,14 +291,13 @@
          still step). A theme's config.json can set it too. Off by default. -->
     <bool name="home_long_press_home">true</bool>
 
-    <!-- Fork philips-oled818: the Slovak name day under the date (offline, Meniny.java). -->
+    <!-- Fork philips-oled818: the Slovak name day under the date (offline, Meniny.java). Default only: Launcher
+         settings > Name days switches it on the TV. -->
     <bool name="show_nameday">true</bool>
-    <!-- Fork philips-oled818: current weather under the top buttons from Open-Meteo for this place (only these
-         coordinates are sent). Empty: off, and the launcher never goes online. Bratislava-Petržalka. -->
-    <string name="weather_latitude" translatable="false">48.1100</string>
-    <string name="weather_longitude" translatable="false">17.1100</string>
-    <!-- Fork philips-oled818: the places of the forecast screen (OK on the weather line), "Name|latitude|longitude",
-         the first one shown first. -->
+    <!-- Fork philips-oled818: the forecast places, "Name|latitude|longitude". The FIRST one is also the weather line
+         under the clock on Home (only these coordinates are sent to Open-Meteo). Default only: Launcher settings >
+         Forecast places edits the list on the TV, and Launcher settings > Weather switches the weather off; an empty
+         list here leaves weather off and the launcher never goes online. -->
     <string-array name="weather_places" translatable="false">
         <item>Petržalka|48.1100|17.1100</item>
         <item>Rusovce|48.0550|17.1446</item>

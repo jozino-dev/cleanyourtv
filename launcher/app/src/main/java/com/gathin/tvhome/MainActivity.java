@@ -602,9 +602,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         lunarOffset = Lunar.offsetFor(cfg.lunarUtcOffset, Locale.getDefault());
         if (lunar) lunarDate.setVisibility(View.VISIBLE);
         nameday = findViewById(R.id.nameday);
-        if (getResources().getBoolean(R.bool.show_nameday)) nameday.setVisibility(View.VISIBLE);
+        if (ForkPrefs.nameday(this)) nameday.setVisibility(View.VISIBLE);
         weatherLine = findViewById(R.id.weather);
-        weather = Weather.create(this, getString(R.string.weather_latitude), getString(R.string.weather_longitude),
+        // The weather line is for the first forecast place (edited in Launcher settings), when weather is on there.
+        java.util.List<ForkPrefs.Place> places = ForkPrefs.places(this);
+        ForkPrefs.Place home = places.isEmpty() || !ForkPrefs.weather(this) ? null : places.get(0);
+        weather = home == null ? null : Weather.create(this, String.valueOf(home.lat), String.valueOf(home.lon),
                 (text, icon) -> {
                     if (text == null) {
                         if (weatherLine.hasFocus() && nameday.getVisibility() == View.VISIBLE) nameday.requestFocus();

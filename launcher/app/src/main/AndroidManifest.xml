@@ -152,6 +152,11 @@
             android:excludeFromRecents="true"
             android:theme="@style/Theme.TvHome" />
         <activity
+            android:name=".WeatherPlacesActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.TvHome" />
+        <activity
             android:name=".WallpaperPickerActivity"
             android:exported="false"
             android:excludeFromRecents="true"

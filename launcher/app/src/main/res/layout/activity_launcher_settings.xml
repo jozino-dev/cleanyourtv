@@ -107,6 +107,27 @@
             <TextView android:id="@+id/clock24" style="@style/SettingsColumnChoice" android:text="@string/clock_format_24" />
         </LinearLayout>
 
+        <!-- Fork philips-oled818: the fork's own features. -->
+        <TextView
+            android:id="@+id/namedayChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="28dp" />
+
+        <TextView
+            android:id="@+id/weatherChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="10dp" />
+
+        <TextView
+            android:id="@+id/placesChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="10dp" />
+
+        <TextView
+            android:id="@+id/languageChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="10dp" />
+
         <TextView
             android:id="@+id/wallpaperChoice"
             style="@style/SettingsRow"
@@ -169,5 +190,14 @@
             style="@style/SettingsRow"
             android:layout_marginTop="18dp"
             android:text="@string/tv_settings" />
+
+        <!-- Fork philips-oled818: the installed version, "Version 3.6-oled818.1 (36001)". -->
+        <TextView
+            android:id="@+id/versionText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:textColor="#FFACB8C1"
+            android:textSize="14sp" />
     </LinearLayout>
 </ScrollView>
