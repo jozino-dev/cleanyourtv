@@ -11,7 +11,12 @@ Všetko z pôvodného projektu stále platí: [README](README.md), [PROMPT.md](P
 
 | Meniny (OK na meninách na Home) | Predpoveď (OK na počasí na Home) |
 |---|---|
-| ![Týždeň slovenských menín](docs/fork/namedays.jpg) | ![Predpoveď pre jedno miesto](docs/fork/forecast.jpg) |
+| ![Týždeň slovenských menín](docs/fork/namedays-sk.jpg) | ![Predpoveď pre jedno miesto](docs/fork/forecast-sk.jpg) |
+| **Nastavenia launchera** (podržať OK na Nastavenia) | **Lokality počasia** (Nastavenia launchera > Lokality počasia) |
+| ![Riadky forku v nastaveniach launchera](docs/fork/settings-sk.jpg) | ![Úprava lokalít počasia](docs/fork/places-sk.jpg) |
+
+Tie isté obrazovky v angličtine sú vo [FORK.md](FORK.md); launcher sa riadi jazykom TV alebo tým, ktorý zvolíte v jeho
+nastaveniach (slovenčina, čeština, angličtina).
 
 ## Čo fork pridáva do launchera
 
@@ -69,7 +74,7 @@ zastaví a presmerovanie Home nefunguje, kým sa služba znova nepripojí alebo 
 
 ## Plán
 
-- [ ] Otestovať launcher bez internetu (počasie sa nesmie ukázať, všetko ostatné musí fungovať)
+- [x] Otestovať launcher bez internetu (počasie sa neukáže, všetko ostatné funguje; po zapojení kábla sa do pár sekúnd vráti)
 - [x] Verzie launchera (číslo a kód verzie pri každom vydaní, zobrazené v nastaveniach launchera)
 - [x] Nastavenia launchera na TV: meniny zap/vyp, počasie zap/vyp, jazyk launchera
 - [x] Predpoveď: aktualizovať teraz (OK na vybranej lokalite)

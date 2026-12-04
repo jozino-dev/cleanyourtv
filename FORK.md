@@ -11,7 +11,12 @@ Everything upstream says still applies: [README](README.md), [PROMPT.md](PROMPT.
 
 | Name days (OK on the name day on Home) | Forecast (OK on the weather on Home) |
 |---|---|
-| ![Week of Slovak name days](docs/fork/namedays.jpg) | ![Forecast for one place](docs/fork/forecast.jpg) |
+| ![Week of Slovak name days](docs/fork/namedays-en.jpg) | ![Forecast for one place](docs/fork/forecast-en.jpg) |
+| **Launcher settings** (hold OK on Settings) | **Forecast places** (Launcher settings > Forecast places) |
+| ![The fork's rows in Launcher settings](docs/fork/settings-en.jpg) | ![Forecast places editor](docs/fork/places-en.jpg) |
+
+The same screens in Slovak are in [FORK.sk.md](FORK.sk.md); the launcher follows the TV's language or the one picked
+in its settings (Slovak, Czech, English).
 
 ## What this fork adds to the launcher
 
@@ -69,7 +74,7 @@ launcher and the Home redirect stops until the service is rebound or the TV rest
 
 ## Roadmap
 
-- [ ] Test the launcher with no internet (weather must stay hidden, everything else must work)
+- [x] Test the launcher with no internet (weather stays hidden, everything else works; back within seconds when the cable is in again)
 - [x] Launcher versioning (version name and code per release, shown in Launcher settings)
 - [x] Launcher settings on the TV: name days on/off, weather on/off, launcher language
 - [x] Forecast: refresh now (OK on the focused place)
