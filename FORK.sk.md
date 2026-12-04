@@ -27,6 +27,8 @@ Všetko z pôvodného projektu stále platí: [README](README.md), [PROMPT.md](P
 | **Poradie dlaždíc** | `grid_first` (dlaždice hneď za dockom, podľa balíčka alebo `balíček/.Activity`) a `grid_last` (dlaždice vždy na konci) | `AppAdapter.java`, `config.xml` |
 | **Požičaný obrázok** | `app_banners` s hodnotou `pkg:<balíček>` použije obrázok inej aplikácie, aj zakázanej (vzhľad YouTube pre SmartTube) | `AppAdapter.java` |
 | **Tlačidlá Philips** | Philips GlobalKey pri tlačidle zakázanej aplikácie (Prime Video, YouTube) otvorí Obchod Play popri namapovanej aplikácii; `HomeKeyService` otvorí najprv Home a potom znova aplikáciu, takže po jej ukončení skončíte na Home | `HomeKeyService.java` |
+| **Aplikácie z USB disku po prebudení** | Aplikácie na USB disku naformátovanom ako interná pamäť sa vrátia na Home, keď sa disk po pohotovostnom režime znova pripojí (`EXTERNAL_APPLICATIONS_AVAILABLE`/`UNAVAILABLE`); predtým dock ostal bez nich až do ďalšej inštalácie | `MainActivity.java` |
+| **Knižnica aplikácií** | `app_library` zapnutá, tlačidlo Aplikácie na ovládači ju otvorí (`813:library`), OK aplikáciu otvorí (`library_ok_opens`), podržanie OK ju pridá na Home; predajné demo je vyradené | `config.xml` |
 | **Sklenený vzhľad** | Pruh docku ako matné sklo (`dock_glass`), vlastné dlaždice launchera v rovnakom skle so zaoblením dlaždíc | `AppAdapter.GlassTile` |
 
 Fork pridáva povolenie `INTERNET` (len kvôli počasiu). Pôvodný launcher žiadne nemá, preto ide o fork a nie o pull
@@ -65,6 +67,7 @@ zastaví a presmerovanie Home nefunguje, kým sa služba znova nepripojí alebo 
 ## Plán
 
 - [ ] Otestovať launcher bez internetu (počasie sa nesmie ukázať, všetko ostatné musí fungovať)
+- [ ] Predpoveď: „Aktualizovať teraz“ (OK na vybranej lokalite ju načíta znova). Obrazovka už teraz číta čerstvé dáta pri každom otvorení a prepnutí lokality; toto je pre predpoveď nechanú otvorenú dlhšie
 - [ ] Verzie launchera (číslo a kód verzie pri každom vydaní, zobrazené v nastaveniach launchera)
 - [ ] Nastavenia launchera na TV: meniny zap/vyp, počasie zap/vyp, jazyk launchera
 - [ ] Úprava lokalít počasia na TV (pridať, odobrať, zoradiť; hľadanie podľa názvu)

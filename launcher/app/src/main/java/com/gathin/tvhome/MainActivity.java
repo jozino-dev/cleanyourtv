@@ -1029,6 +1029,19 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         } else {
             registerReceiver(packageReceiver, packageFilter);
         }
+        // Fork philips-oled818: apps on a USB disk adopted as internal storage leave when the disk loses power (the
+        // TV's standby) and come back when it mounts again, a little after wake-up. Android announces that with these
+        // two broadcasts, not with PACKAGE_ADDED, and getChangedPackages does not move either, so without them the
+        // dock stayed without Kodi, IMPlayer, Spotify and Twitch until the next install. Same receiver, no data
+        // scheme; unregisterReceiver in onDestroy drops both registrations.
+        IntentFilter externalApps = new IntentFilter();
+        externalApps.addAction(Intent.ACTION_EXTERNAL_APPLICATIONS_AVAILABLE);
+        externalApps.addAction(Intent.ACTION_EXTERNAL_APPLICATIONS_UNAVAILABLE);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(packageReceiver, externalApps, Context.RECEIVER_NOT_EXPORTED);
+        } else {
+            registerReceiver(packageReceiver, externalApps);
+        }
         if (openOnStartOnWake) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 registerReceiver(wakeReceiver, new IntentFilter(Intent.ACTION_SCREEN_ON), Context.RECEIVER_NOT_EXPORTED);

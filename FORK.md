@@ -27,6 +27,8 @@ Everything upstream says still applies: [README](README.md), [PROMPT.md](PROMPT.
 | **Grid order** | `grid_first` (tiles right after the dock, by package or `package/.Activity`) and `grid_last` (tiles kept at the end) | `AppAdapter.java`, `config.xml` |
 | **Borrowed banner** | `app_banners` value `pkg:<package>` uses another app's banner, even a disabled one (the YouTube look for SmartTube) | `AppAdapter.java` |
 | **Philips app buttons** | Philips GlobalKey opens the Play Store page of a disabled app's button (Prime Video, YouTube) next to the mapped app; `HomeKeyService` sends Home first and the mapped app again, so leaving the app lands on Home | `HomeKeyService.java` |
+| **USB-disk apps after standby** | Apps on a USB disk adopted as internal storage come back on Home when the disk mounts again after standby (`EXTERNAL_APPLICATIONS_AVAILABLE`/`UNAVAILABLE`); before, the dock stayed without them until the next install | `MainActivity.java` |
+| **App library** | `app_library` on, the remote's Apps button opens it (`813:library`), OK opens an app (`library_ok_opens`), hold OK adds it to Home; the retail demo is excluded | `config.xml` |
 | **Glass look** | Dock band as frosted glass (`dock_glass`), the launcher's own tiles in the same glass with the tile corner radius | `AppAdapter.GlassTile` |
 
 The fork adds the `INTERNET` permission (weather only). The upstream launcher has none; this is why it is a fork and
@@ -65,6 +67,7 @@ launcher and the Home redirect stops until the service is rebound or the TV rest
 ## Roadmap
 
 - [ ] Test the launcher with no internet (weather must stay hidden, everything else must work)
+- [ ] Forecast: a "Refresh now" (OK on the selected place reloads it). The screen already reads fresh data each time it opens and on every place switch; this is for a forecast left open for long
 - [ ] Launcher versioning (version name and code per release, shown in Launcher settings)
 - [ ] Launcher settings on the TV: name days on/off, weather on/off, launcher language
 - [ ] Forecast places editable on the TV (add, remove, reorder; search by name)

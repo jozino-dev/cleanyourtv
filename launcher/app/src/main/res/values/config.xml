@@ -256,9 +256,10 @@
          where the firmware hands KEYCODE_GUIDE (172) to the stock launcher and no app ever receives it. Leave empty
          to omit. -->
     <string-array name="app_keys" translatable="false">
-        <!-- Philips 65OLED818: YouTube button (keycode 781, scan 776) to SmartTube, Apps button (813, scan 779) to Home -->
+        <!-- Philips 65OLED818: YouTube button (keycode 781, scan 776) to SmartTube, Apps button (813, scan 779) to the
+             App library, every installed app (app_library on) -->
         <item>781:org.smarttube.stable</item>
-        <item>813:com.gathin.tvhome</item>
+        <item>813:library</item>
         <!-- Prime Video button (keycode 788, scan 774) to Kodi; Prime Video is disabled -->
         <item>788:org.xbmc.kodi</item>
     </string-array>
@@ -491,7 +492,7 @@
     <bool name="show_home_settings_shortcut">false</bool>
 
     <!-- Installed launchable apps, including ordinary Android apps. Also settable in config.json. -->
-    <bool name="app_library">false</bool>
+    <bool name="app_library">true</bool>
     <!-- Every app tile is its icon on a card tinted from that icon, name only under the focused tile,
          instead of each app's own banner. Off by default; a theme can set "uniform_tiles": true. -->
     <bool name="uniform_tiles">false</bool>
@@ -501,7 +502,7 @@
     <!-- OK opens every app in the library, not only the apps on Home: for a library that holds the apps a theme
          keeps off Home with hidden_apps. Hold OK still offers Add to Home. app_library_selection wins when both are
          on. Off by default; a theme can set "library_ok_opens": true (also needs app_library). -->
-    <bool name="library_ok_opens">false</bool>
+    <bool name="library_ok_opens">true</bool>
 
     <!-- Apps pre-seeded into the App library's "added" set at startup (config.xml library_apps, or a theme's
          config.json). They show on Home as if the owner had added them in the App library UI, and stay
@@ -518,6 +519,8 @@
          hidden_apps and offers it as "Add to Home" anyway. Empty (off) by default, so existing setups
          change nothing. -->
     <string-array name="library_excluded_apps" translatable="false">
+        <!-- Philips retail demo ("Ukážky"): never offered, so it cannot start by accident -->
+        <item>org.droidtv.demome</item>
     </string-array>
 
     <!-- Module cards: an app that declares a card (docs/specs/card.md) can stand in for its tile with its own
