@@ -1,0 +1,64 @@
+# Philips 65OLED818 (Philips Google TV TA1, PH1M_WW_9972, UKN2.241117.001), Google TV 14, built-in Ethernet.
+# Based on examples/philips-google-tv-ta1/debloat.txt (fourth set, 65OLED818/12), adapted to this household.
+#
+# Apply:   tools\disable.ps1 -TvHost <tv ip> docs\fork\debloat-65oled818.txt   (it was applied in the four batches below, one at a time)
+# Undo:    tools\restore.ps1 -TvHost <tv ip> docs\fork\debloat-65oled818.txt
+# Everything is DISABLED, not uninstalled.
+#
+# Kept by choice: the Vewd browser, Netflix, Kodi, IMPlayer, Spotify, Steam Link, Google Assistant (katniss, tts, xmic),
+# Chromecast (mediashell, dialservice, setupwraith), AirPlay (3 packages), firmware updates (upgradeapp,
+# systemupdater, icp), USB player and DLNA (contentexplorer, dlna), HID wizard (USB keyboard/mouse),
+# Ambilight (ambisvc, ambiair, aurora, ambihuecommon), Mimi sound, dreamx screensaver, stock launcherx
+# (setupwraith owns the saved Wi-Fi networks; launcher goes on with STOCK_LAUNCHER=none HOME_KEY_SERVICE=1).
+# Not touched: com.mediatek.dtv.tvinput.dvbtuner (firmware re-enables it at every boot), org.droidtv.demome
+# (disable.ps1 refuses it, TV_INPUT_HARDWARE), org.droidtv.playtv/channels/hdmiservice, com.mediatek.tis.
+
+# Batch 1: telemetry and analytics
+org.droidtv.candeebug                     # TP Vision "DAC" analytics uploader
+org.droidtv.gel                           # "GEL" metrics collector, runs inside candeebug
+org.droidtv.customautologservice          # TP Vision log collector
+org.droidtv.tv.frameworklogger            # reboot reasons and firmware records to the Philips logger
+tv.samba.ssm                              # Samba TV ACR, identifies what is on screen
+com.google.android.feedback               # Market Feedback Agent
+com.android.adservices.api                # Android ad services
+com.android.ondevicepersonalization.services
+com.android.federatedcompute.services
+com.android.tv.feedbackconsent
+
+# Batch 2: promos, auto-installs and preloaded apps not used here
+com.google.android.partnersetup           # partner referrer / attribution
+android.autoinstalls.config.google.gtvpai # auto-installs promoted apps
+com.google.android.onetimeinitializer     # first-setup leftover
+com.tpv.nftgallery                        # NFT gallery app
+# com.vewd.core.browser                   # Vewd browser: KEPT, owner re-enabled it (only browser on the TV)
+com.google.android.youtube.tv             # YouTube, replaced by SmartTube
+com.google.android.syncadapters.calendar
+com.android.printspooler
+com.tpv.screenshotshare
+org.droidtv.sunrise                       # wake-up light alarm
+org.droidtv.calmancalibrator              # Calman calibration service
+org.droidtv.multiview                     # Multi View (~80 MB)
+
+# Batch 3: smart home and Hue, not used here
+org.droidtv.amazonalexa
+org.droidtv.matter
+org.droidtv.control4app
+org.droidtv.control4sddp
+org.droidtv.control4adapterservice
+org.droidtv.control4UcService
+com.phorus.playfi.tv                      # Play-Fi multi-room app
+com.phorus.playfi.softap                  # Play-Fi soft access point helper
+org.droidtv.alhuewizard                   # Ambilight + Hue wizard and Hue service
+
+# Batch 4: broadcast TV, no antenna/cable/satellite here
+org.droidtv.hbbtvopapp                    # HbbTV
+com.mediatek.browservice                  # HbbTV and operator-app browser (~100 MB)
+org.droidtv.astrahdplus                   # HD+ satellite operator app
+org.obs.mhegservice                       # UK MHEG
+tv.mopa.ginga                             # Brazilian interactive TV
+org.droidtv.teletext
+org.droidtv.epgdata                       # EPG
+org.droidtv.ci                            # CI+ module
+org.droidtv.euinstallersat                # satellite channel installer
+org.droidtv.euinstallertc                 # cable/antenna channel installer
+org.droidtv.m7opapp                       # Skylink / M7 operator installer
