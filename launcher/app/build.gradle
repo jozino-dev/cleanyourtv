@@ -16,8 +16,8 @@ android {
         // Fork philips-oled818: versionName '<upstream>-oled818.<fork release>', versionCode = upstream major*10000 +
         // minor*1000 + fork release (3.6 release 1 = 36001), so it only ever grows, also over a later upstream merge.
         // Bump both for every build installed on the TV; record the release in FORK.md, "Versions".
-        versionCode 36001
-        versionName '3.6-oled818.1'
+        versionCode 36002
+        versionName '3.6-oled818.2'
     }
 
     buildTypes {

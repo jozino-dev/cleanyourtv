@@ -29,9 +29,12 @@ Všetko z pôvodného projektu stále platí: [README](README.md), [PROMPT.md](P
 | **Tlačidlá Philips** | Philips GlobalKey pri tlačidle zakázanej aplikácie (Prime Video, YouTube) otvorí Obchod Play popri namapovanej aplikácii; `HomeKeyService` otvorí najprv Home a potom znova aplikáciu, takže po jej ukončení skončíte na Home | `HomeKeyService.java` |
 | **Aplikácie z USB disku po prebudení** | Aplikácie na USB disku naformátovanom ako interná pamäť sa vrátia na Home, keď sa disk po pohotovostnom režime znova pripojí (`EXTERNAL_APPLICATIONS_AVAILABLE`/`UNAVAILABLE`); predtým dock ostal bez nich až do ďalšej inštalácie | `MainActivity.java` |
 | **Knižnica aplikácií** | `app_library` zapnutá, tlačidlo Aplikácie na ovládači ju otvorí (`813:library`), OK aplikáciu otvorí (`library_ok_opens`), podržanie OK ju pridá na Home; predajné demo je vyradené | `config.xml` |
+| **Nastavenia na TV** | Nastavenia domovskej obrazovky (podržať OK na Nastavenia): Meniny zap/vyp, Počasie zap/vyp, Lokality počasia, Jazyk (podľa TV, slovenčina, čeština, angličtina) a nainštalovaná verzia | `LauncherSettingsActivity.java`, `ForkPrefs.java` |
+| **Lokality počasia na TV** | Pridať (hľadanie podľa názvu vo verejnom zozname miest Open-Meteo), posunúť, dať na prvé miesto, odstrániť; prvá lokalita je počasie na Home. OK na lokalite v predpovedi ju načíta znova | `WeatherPlacesActivity.java`, `WeatherActivity.java` |
+| **Tapety na TV** | V dlaždici Pozadie: pridať obrázok dňa Bing (z posledných 8) alebo obrázok z TV či USB kľúča (vlastný prehliadač na ovládač; potrebuje povolenie Fotky), spracovaný ako `tools/wallpaper_prep.py` (`WallpaperPrep.java`: 1920×1080, jas 0,7, prechod 0,45, JPEG 92, ≤ 900 kB); podržaním OK na tapete ju odstránite | `WallpaperPickerActivity.java`, `PhotoBrowserActivity.java` |
 | **Sklenený vzhľad** | Pruh docku ako matné sklo (`dock_glass`), vlastné dlaždice launchera v rovnakom skle so zaoblením dlaždíc | `AppAdapter.GlassTile` |
 
-Fork pridáva povolenie `INTERNET` (len kvôli počasiu). Pôvodný launcher žiadne nemá, preto ide o fork a nie o pull
+Fork pridáva povolenie `INTERNET` (počasie, hľadanie lokalít, obrázky Bing) a `READ_MEDIA_IMAGES` (obrázky z TV alebo USB kľúča, vypýta sa pri prvom použití). Pôvodný launcher žiadne nemá, preto ide o fork a nie o pull
 request. APK má asi 620 kB, viac ako limit pôvodného repa (576 kB).
 
 ## Nastavenie tohto TV
@@ -67,9 +70,19 @@ zastaví a presmerovanie Home nefunguje, kým sa služba znova nepripojí alebo 
 ## Plán
 
 - [ ] Otestovať launcher bez internetu (počasie sa nesmie ukázať, všetko ostatné musí fungovať)
-- [ ] Predpoveď: „Aktualizovať teraz“ (OK na vybranej lokalite ju načíta znova). Obrazovka už teraz číta čerstvé dáta pri každom otvorení a prepnutí lokality; toto je pre predpoveď nechanú otvorenú dlhšie
-- [ ] Verzie launchera (číslo a kód verzie pri každom vydaní, zobrazené v nastaveniach launchera)
-- [ ] Nastavenia launchera na TV: meniny zap/vyp, počasie zap/vyp, jazyk launchera
-- [ ] Úprava lokalít počasia na TV (pridať, odobrať, zoradiť; hľadanie podľa názvu)
-- [ ] Správa tapiet na TV (vymazať tapetu, pridať tapetu) so zachovaním dnešnej prípravy tapiet
-      (orez, 1920×1080, jas a prechod, plné farby)
+- [x] Verzie launchera (číslo a kód verzie pri každom vydaní, zobrazené v nastaveniach launchera)
+- [x] Nastavenia launchera na TV: meniny zap/vyp, počasie zap/vyp, jazyk launchera
+- [x] Predpoveď: aktualizovať teraz (OK na vybranej lokalite)
+- [x] Úprava lokalít počasia na TV (pridať, odobrať, zoradiť; hľadanie podľa názvu)
+- [x] Správa tapiet na TV (vymazať tapetu, pridať tapetu) so zachovaním prípravy tapiet
+      (orez, 1920×1080, jas a prechod)
+
+## Verzie
+
+`versionName` je `<upstream>-oled818.<vydanie forku>`, `versionCode` je hlavná verzia upstreamu×10000 + vedľajšia×1000 +
+vydanie forku, takže vždy rastie (aj po zlúčení novšieho upstreamu). Nastavenia launchera ukazujú nainštalovanú.
+
+| Verzia | Kód | Čo sa zmenilo |
+|---|---|---|
+| 3.6-oled818.1 | 36001 | Prvé číslované vydanie: všetko vyššie až po nastavenia, plus aplikácie z USB disku po prebudení a Knižnica aplikácií |
+| 3.6-oled818.2 | 36002 | Nastavenia na TV (meniny, počasie, lokality, jazyk), úprava lokalít, aktualizovať teraz, pridávanie a mazanie tapiet na TV, obrazovky počasia a menín preložené (sk, cs, en) |

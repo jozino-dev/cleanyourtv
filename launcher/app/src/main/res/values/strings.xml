@@ -183,7 +183,7 @@
     <string name="weather_refresh_hint">OK refreshes now</string>
     <string name="wallpaper_tile">Wallpaper</string>
     <string name="wallpaper_auto">Rotate automatically</string>
-    <string name="wallpaper_picker_hint">Pick a picture with the arrows and OK · Back keeps the current one</string>
+    <string name="wallpaper_picker_hint">Pick a picture with the arrows and OK · hold OK to remove one · Back keeps the current one</string>
     <!-- Fork philips-oled818: weather and name-day screens -->
     <string name="sky_clear">Clear</string>
     <string name="sky_mainly_clear">Mainly clear</string>
@@ -221,4 +221,16 @@
     <string name="nd_title">Name days</string>
     <string name="nd_hint">◀ ▶  previous / next week    ·    OK  this week    ·    Back  close</string>
     <string name="nd_today">TODAY</string>
+    <string name="wallpaper_add_bing">Bing picture of the day</string>
+    <string name="wallpaper_add_photo">From the TV or a USB stick</string>
+    <string name="wallpaper_remove_title">Remove this wallpaper?</string>
+    <string name="wallpaper_remove_message">It is deleted from the TV. Pushing the theme from the computer again brings back the theme\'s own pictures.</string>
+    <string name="wallpaper_failed">The wallpaper could not be prepared</string>
+    <string name="wallpaper_loading">Loading Bing pictures…</string>
+    <string name="wallpaper_offline">This needs an internet connection</string>
+    <string name="wallpaper_preparing">Preparing the wallpaper…</string>
+    <string name="wallpaper_added">Wallpaper added</string>
+    <string name="photos_hint">Pictures on the TV and on USB sticks, newest first · OK makes one a wallpaper</string>
+    <string name="photos_denied">The launcher needs the Photos permission to show the pictures (TV Settings > Apps > Home > Permissions)</string>
+    <string name="photos_none">No pictures found on the TV or on a USB stick</string>
 </resources>

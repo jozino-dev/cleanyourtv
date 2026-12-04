@@ -137,7 +137,7 @@
     <string name="weather_refresh_hint">OK aktualizuje teraz</string>
     <string name="wallpaper_tile">Pozadie</string>
     <string name="wallpaper_auto">Striedať automaticky</string>
-    <string name="wallpaper_picker_hint">Vyberte obrázok šípkami a OK · Späť ponechá súčasný</string>
+    <string name="wallpaper_picker_hint">Vyberte obrázok šípkami a OK · podržaním OK ho odstránite · Späť ponechá súčasný</string>
     <!-- Fork philips-oled818: weather and name-day screens -->
     <string name="sky_clear">Jasno</string>
     <string name="sky_mainly_clear">Prevažne jasno</string>
@@ -175,4 +175,16 @@
     <string name="nd_title">Meniny</string>
     <string name="nd_hint">◀ ▶  predchádzajúci / ďalší týždeň    ·    OK  tento týždeň    ·    Späť  zavrieť</string>
     <string name="nd_today">DNES</string>
+    <string name="wallpaper_add_bing">Obrázok dňa Bing</string>
+    <string name="wallpaper_add_photo">Z TV alebo USB kľúča</string>
+    <string name="wallpaper_remove_title">Odstrániť túto tapetu?</string>
+    <string name="wallpaper_remove_message">Zmaže sa z TV. Opätovné nahratie témy z počítača vráti obrázky, ktoré sú v téme.</string>
+    <string name="wallpaper_failed">Tapetu sa nepodarilo pripraviť</string>
+    <string name="wallpaper_loading">Načítavam obrázky Bing…</string>
+    <string name="wallpaper_offline">Toto potrebuje pripojenie k internetu</string>
+    <string name="wallpaper_preparing">Pripravujem tapetu…</string>
+    <string name="wallpaper_added">Tapeta pridaná</string>
+    <string name="photos_hint">Obrázky na TV a na USB kľúčoch, najnovšie prvé · OK z obrázka spraví tapetu</string>
+    <string name="photos_denied">Launcher potrebuje povolenie Fotky, aby ukázal obrázky (Nastavenia TV > Aplikácie > Domov > Povolenia)</string>
+    <string name="photos_none">Na TV ani na USB kľúči sa nenašli žiadne obrázky</string>
 </resources>

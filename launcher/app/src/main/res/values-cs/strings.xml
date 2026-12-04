@@ -118,7 +118,7 @@
     <string name="screensaver_tile">Spořič obrazovky</string>
     <string name="wallpaper_tile">Pozadí</string>
     <string name="wallpaper_auto">Střídat automaticky</string>
-    <string name="wallpaper_picker_hint">Vyberte obrázek šipkami a OK · Zpět ponechá současný</string>
+    <string name="wallpaper_picker_hint">Vyberte obrázek šipkami a OK · podržením OK ho odeberete · Zpět ponechá současný</string>
     <string name="nameday_state">Svátky: %1$s</string>
     <string name="weather_state">Počasí: %1$s</string>
     <string name="places_state">Místa pro počasí (%1$d)</string>
@@ -176,4 +176,16 @@
     <string name="nd_title">Svátky</string>
     <string name="nd_hint">◀ ▶  předchozí / další týden    ·    OK  tento týden    ·    Zpět  zavřít</string>
     <string name="nd_today">DNES</string>
+    <string name="wallpaper_add_bing">Obrázek dne Bing</string>
+    <string name="wallpaper_add_photo">Z TV nebo USB disku</string>
+    <string name="wallpaper_remove_title">Odebrat tuto tapetu?</string>
+    <string name="wallpaper_remove_message">Smaže se z TV. Opětovné nahrání motivu z počítače vrátí obrázky, které jsou v motivu.</string>
+    <string name="wallpaper_failed">Tapetu se nepodařilo připravit</string>
+    <string name="wallpaper_loading">Načítám obrázky Bing…</string>
+    <string name="wallpaper_offline">Toto potřebuje připojení k internetu</string>
+    <string name="wallpaper_preparing">Připravuji tapetu…</string>
+    <string name="wallpaper_added">Tapeta přidána</string>
+    <string name="photos_hint">Obrázky na TV a na USB discích, nejnovější první · OK z obrázku udělá tapetu</string>
+    <string name="photos_denied">Launcher potřebuje oprávnění Fotky, aby ukázal obrázky (Nastavení TV > Aplikace > Domů > Oprávnění)</string>
+    <string name="photos_none">Na TV ani na USB disku se nenašly žádné obrázky</string>
 </resources>

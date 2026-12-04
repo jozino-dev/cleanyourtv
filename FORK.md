@@ -29,9 +29,12 @@ Everything upstream says still applies: [README](README.md), [PROMPT.md](PROMPT.
 | **Philips app buttons** | Philips GlobalKey opens the Play Store page of a disabled app's button (Prime Video, YouTube) next to the mapped app; `HomeKeyService` sends Home first and the mapped app again, so leaving the app lands on Home | `HomeKeyService.java` |
 | **USB-disk apps after standby** | Apps on a USB disk adopted as internal storage come back on Home when the disk mounts again after standby (`EXTERNAL_APPLICATIONS_AVAILABLE`/`UNAVAILABLE`); before, the dock stayed without them until the next install | `MainActivity.java` |
 | **App library** | `app_library` on, the remote's Apps button opens it (`813:library`), OK opens an app (`library_ok_opens`), hold OK adds it to Home; the retail demo is excluded | `config.xml` |
+| **Settings on the TV** | Launcher settings (hold OK on Settings): Name days on/off, Weather on/off, Forecast places, Language (the TV's, Slovenčina, Čeština, English) and the installed version | `LauncherSettingsActivity.java`, `ForkPrefs.java` |
+| **Forecast places on the TV** | Add (search by name in Open-Meteo's public place list), move, make first, remove; the first place is the weather on Home. OK on a place in the forecast reloads it now | `WeatherPlacesActivity.java`, `WeatherActivity.java` |
+| **Wallpapers on the TV** | In the Wallpaper tile: add Bing's picture of the day (one of the last 8) or a picture from the TV or a USB stick (own D-pad browser; needs the Photos permission), prepared like `tools/wallpaper_prep.py` (`WallpaperPrep.java`: 1920×1080, brightness 0.7, gradient 0.45, JPEG 92, ≤ 900 KB); hold OK on a wallpaper to remove it | `WallpaperPickerActivity.java`, `PhotoBrowserActivity.java` |
 | **Glass look** | Dock band as frosted glass (`dock_glass`), the launcher's own tiles in the same glass with the tile corner radius | `AppAdapter.GlassTile` |
 
-The fork adds the `INTERNET` permission (weather only). The upstream launcher has none; this is why it is a fork and
+The fork adds the `INTERNET` permission (weather, place search, Bing pictures) and `READ_MEDIA_IMAGES` (pictures from the TV or a USB stick, asked on first use). The upstream launcher has none; this is why it is a fork and
 not a pull request. The APK is about 620 KB, over upstream's 576 KB size gate.
 
 ## This TV's setup
@@ -67,9 +70,19 @@ launcher and the Home redirect stops until the service is rebound or the TV rest
 ## Roadmap
 
 - [ ] Test the launcher with no internet (weather must stay hidden, everything else must work)
-- [ ] Forecast: a "Refresh now" (OK on the selected place reloads it). The screen already reads fresh data each time it opens and on every place switch; this is for a forecast left open for long
-- [ ] Launcher versioning (version name and code per release, shown in Launcher settings)
-- [ ] Launcher settings on the TV: name days on/off, weather on/off, launcher language
-- [ ] Forecast places editable on the TV (add, remove, reorder; search by name)
-- [ ] Wallpaper management on the TV (remove a wallpaper, add one), keeping today's preparation of wallpapers
-      (crop, 1920×1080, brightness and gradient, true colour)
+- [x] Launcher versioning (version name and code per release, shown in Launcher settings)
+- [x] Launcher settings on the TV: name days on/off, weather on/off, launcher language
+- [x] Forecast: refresh now (OK on the focused place)
+- [x] Forecast places editable on the TV (add, remove, reorder; search by name)
+- [x] Wallpaper management on the TV (remove a wallpaper, add one), keeping the preparation of wallpapers
+      (crop, 1920×1080, brightness and gradient)
+
+## Versions
+
+`versionName` is `<upstream>-oled818.<fork release>`, `versionCode` is upstream major×10000 + minor×1000 + fork
+release, so it only grows (also after merging a newer upstream). Launcher settings shows the installed one.
+
+| Version | Code | What changed |
+|---|---|---|
+| 3.6-oled818.1 | 36001 | First numbered release: everything above up to the settings, plus USB-disk apps after standby and the App library |
+| 3.6-oled818.2 | 36002 | Settings on the TV (name days, weather, places, language), editable forecast places, refresh now, wallpapers added and removed on the TV, weather and name-day screens translated (sk, cs, en) |

@@ -10,6 +10,10 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Fork philips-oled818 only: Weather.java reads Open-Meteo while Home is on screen. Upstream has no network. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Fork philips-oled818 only: the wallpaper picker's "From the TV or a USB stick" reads pictures through
+         MediaStore (PhotoBrowserActivity), asked for on first use. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <!-- Needed since Android 10 to read the Wi-Fi network name for the network pill. Never requested at
          runtime: build-and-install grants it with pm grant, so lint's Android 12 "ask for COARSE with
@@ -148,6 +152,11 @@
         <!-- Fork philips-oled818: the week of name days and the forecast, opened from Home's header. -->
         <activity
             android:name=".NamedayActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.TvHome" />
+        <activity
+            android:name=".PhotoBrowserActivity"
             android:exported="false"
             android:excludeFromRecents="true"
             android:theme="@style/Theme.TvHome" />
