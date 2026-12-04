@@ -1,6 +1,8 @@
 # CleanYourTV for a Philips 65OLED818
 
-**[Slovenská verzia](README.sk.md)**
+**[Slovenská verzia](README.md)**
+
+![Home: greeting, clock, name day, weather and the dock](docs/fork/home-en.jpg)
 
 A Philips 65OLED818 (Philips Google TV TA1, board `PH1M_WW_9972`, Google TV 14, MediaTek) without its bloatware and
 with a clean, Apple TV–style home screen made for a Slovak household: Slovak name days, weather with a forecast,
@@ -9,6 +11,10 @@ own wallpapers, a screensaver tile, and settings that can all be changed with th
 This is a fork of [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) (MIT licence). Its tools debloated the
 TV; its reference launcher was extended here. Nothing was rooted, flashed or uninstalled: every change can be undone.
 
+Wallpaper in the Home screenshots: Bing picture of the day for 27 November 2026, *Butte at sunset, Face Canyon, Lake
+Powell, Utah, USA*, © Jeff Foott/Minden. The previews in the Wallpaper screen are Bing pictures of the day too, each
+© its photographer.
+
 | Name days (OK on the name day on Home) | Forecast (OK on the weather on Home) |
 |---|---|
 | ![Week of Slovak name days](docs/fork/namedays-en.jpg) | ![Forecast for one place](docs/fork/forecast-en.jpg) |
@@ -16,9 +22,15 @@ TV; its reference launcher was extended here. Nothing was rooted, flashed or uni
 | ![The fork's rows in Launcher settings](docs/fork/settings-en.jpg) | ![Forecast places editor](docs/fork/places-en.jpg) |
 
 The launcher follows the TV's language or the one picked in its settings (Slovak, Czech, English); the screenshots
-above are in English, [README.sk.md](README.sk.md) has them in Slovak.
+above are in English, [README.md](README.md) has them in Slovak.
 
 ## Home screen
+
+| The grid under the dock | Settings menu (hold OK on Settings) |
+|---|---|
+| ![Wallpaper, Screensaver and app tiles under the dock](docs/fork/home-grid-en.jpg) | ![Menu with Restart / Power off](docs/fork/settings-menu-en.jpg) |
+| **Wallpaper** (the Wallpaper tile) | **Bing picture of the day** (Wallpaper > + Bing picture of the day) |
+| ![Wallpaper options: rotate, Bing, from the TV or a USB stick](docs/fork/wallpaper-en.jpg) | ![The last 8 Bing pictures of the day](docs/fork/wallpaper-bing-en.jpg) |
 
 - **Top**: greeting, clock and date; today's **name day** under the date; the **weather** under the clock (icon,
   temperature, condition, feels-like, max/min). Right: Inputs, Ethernet/Wi-Fi and Settings.
@@ -103,7 +115,7 @@ only grows. Launcher settings shows the installed one.
 |---|---|---|
 | 3.6-oled818.1 | 36001 | First numbered release: Slovak launcher, name days, weather and forecast, wallpaper and screensaver tiles, tile order, Philips button fix, USB-disk apps after standby, App library |
 | 3.6-oled818.2 | 36002 | Settings on the TV (name days, weather, places, language), editable forecast places, refresh now, wallpapers added and removed on the TV, weather and name-day screens in Slovak, Czech and English |
-| 3.6-oled818.3 | 36003 | Restart/Power off in the Settings menu (hold OK on Settings) as a glass menu that works with the remote; the Philips power dialog could not be used with the arrows |
+| 3.6-oled818.3 | 36003 | Restart / Power off in the Settings menu (hold OK on Settings) as a glass menu that works with the remote; the Philips power dialog could not be used with the arrows |
 
 ## Done
 

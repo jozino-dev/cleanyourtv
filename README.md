@@ -1,6 +1,8 @@
 # CleanYourTV pre Philips 65OLED818
 
-**[English version](README.md)**
+**[English version](README.en.md)**
+
+![Domovská obrazovka: pozdrav, hodiny, meniny, počasie a dock](docs/fork/home-sk.jpg)
 
 Televízor Philips 65OLED818 (Philips Google TV TA1, doska `PH1M_WW_9972`, Google TV 14, MediaTek) bez zbytočných
 aplikácií a s čistou domovskou obrazovkou v štýle Apple TV pre slovenskú domácnosť: slovenské meniny, počasie s
@@ -10,6 +12,9 @@ Ide o fork projektu [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyour
 vyčistil a jeho referenčný launcher sa tu rozšíril. Nič nebolo rootnuté, preflashované ani odinštalované: každú zmenu
 sa dá vrátiť.
 
+Tapeta na screenshotoch Home: obrázok dňa Bing z 27. 11. 2026, *Butte at sunset, Face Canyon, Lake Powell, Utah,
+USA*, © Jeff Foott/Minden. Náhľady v okne Pozadie sú tiež obrázky dňa Bing, autorské práva majú ich autori.
+
 | Meniny (OK na meninách na Home) | Predpoveď (OK na počasí na Home) |
 |---|---|
 | ![Týždeň slovenských menín](docs/fork/namedays-sk.jpg) | ![Predpoveď pre jedno miesto](docs/fork/forecast-sk.jpg) |
@@ -17,9 +22,15 @@ sa dá vrátiť.
 | ![Riadky forku v nastaveniach launchera](docs/fork/settings-sk.jpg) | ![Úprava lokalít počasia](docs/fork/places-sk.jpg) |
 
 Launcher sa riadi jazykom TV alebo tým, ktorý zvolíte v jeho nastaveniach (slovenčina, čeština, angličtina); v
-[README.md](README.md) sú tie isté obrazovky v angličtine.
+[README.en.md](README.en.md) sú tie isté obrazovky v angličtine.
 
 ## Domovská obrazovka
+
+| Mriežka pod dockom | Menu Nastavení (podržať OK na Nastavenia) |
+|---|---|
+| ![Dlaždice Pozadie, Šetrič a aplikácie pod dockom](docs/fork/home-grid-sk.jpg) | ![Menu s položkou Reštartovať / Vypnúť](docs/fork/settings-menu-sk.jpg) |
+| **Pozadie** (dlaždica Pozadie) | **Obrázok dňa Bing** (Pozadie > + Obrázok dňa Bing) |
+| ![Voľby tapety: striedať, Bing, z TV alebo USB kľúča](docs/fork/wallpaper-sk.jpg) | ![Posledných 8 obrázkov dňa Bing](docs/fork/wallpaper-bing-sk.jpg) |
 
 - **Hore**: pozdrav, hodiny a dátum; pod dátumom dnešné **meniny**; pod hodinami **počasie** (ikona, teplota, stav,
   pocitová teplota, max/min). Vpravo Vstupy, Ethernet/Wi-Fi a Nastavenia.
@@ -105,7 +116,7 @@ takže vždy rastie. Nastavenia launchera ukazujú nainštalovanú.
 |---|---|---|
 | 3.6-oled818.1 | 36001 | Prvé číslované vydanie: slovenský launcher, meniny, počasie a predpoveď, dlaždice Pozadie a Šetrič, poradie dlaždíc, oprava tlačidiel Philips, aplikácie z USB disku po prebudení, Knižnica aplikácií |
 | 3.6-oled818.2 | 36002 | Nastavenia na TV (meniny, počasie, lokality, jazyk), úprava lokalít, aktualizovať teraz, pridávanie a mazanie tapiet na TV, obrazovky počasia a menín v slovenčine, češtine a angličtine |
-| 3.6-oled818.3 | 36003 | Reštartovať/Vypnúť v menu Nastavení (podržať OK na Nastavenia) ako sklenené menu ovládateľné ovládačom; systémové okno Philips sa šípkami ovládať nedalo |
+| 3.6-oled818.3 | 36003 | Reštartovať / Vypnúť v menu Nastavení (podržať OK na Nastavenia) ako sklenené menu ovládateľné ovládačom; systémové okno Philips sa šípkami ovládať nedalo |
 
 ## Hotovo
 
