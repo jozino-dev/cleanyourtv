@@ -21,6 +21,7 @@ import android.provider.Settings;
 import android.view.KeyEvent;
 import android.view.ViewConfiguration;
 import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Toast;
 
 import java.util.Collections;
@@ -531,7 +532,92 @@ public class HomeKeyService extends AccessibilityService {
     /** The system power menu (Restart, and Power off where the firmware has it); the TV asks before it acts. */
     static void openPowerMenu() {
         HomeKeyService service = running;
-        if (service != null) service.performGlobalAction(GLOBAL_ACTION_POWER_DIALOG);
+        if (service != null && service.performGlobalAction(GLOBAL_ACTION_POWER_DIALOG)) service.handlePowerMenu(null, 0);
+    }
+
+    /** Fork philips-oled818: open the system power dialog and press Restart (true) or Power off (false) in it. */
+    static void powerAction(boolean restart) {
+        HomeKeyService service = running;
+        if (service != null && service.performGlobalAction(GLOBAL_ACTION_POWER_DIALOG)) service.handlePowerMenu(restart, 0);
+    }
+
+    // Fork philips-oled818: the Philips (systemui) power dialog opens with focus on its whole panel, and the D-pad never
+    // moves it onto Power off or Restart. Once the dialog is up, press the chosen button, or (none chosen, or not found)
+    // put focus on the first one so arrows and OK work from there.
+    private static final int POWER_MENU_TRIES = 10;
+    private static final long POWER_MENU_STEP_MS = 150;
+
+    private void handlePowerMenu(Boolean restart, int attempt) {
+        handler.postDelayed(() -> {
+            if (!powerMenuStep(restart) && attempt + 1 < POWER_MENU_TRIES) handlePowerMenu(restart, attempt + 1);
+        }, POWER_MENU_STEP_MS);
+    }
+
+    private boolean powerMenuStep(Boolean restart) {
+        AccessibilityNodeInfo root;
+        try {
+            root = getRootInActiveWindow();
+        } catch (RuntimeException unavailable) {
+            return false;
+        }
+        if (root == null || root.getPackageName() == null
+                || !"com.android.systemui".contentEquals(root.getPackageName())) return false;
+        java.util.List<AccessibilityNodeInfo> actions = new java.util.ArrayList<>();
+        collectActions(root, actions);
+        if (actions.isEmpty()) return false;
+        if (restart != null) {
+            AccessibilityNodeInfo chosen = findAction(actions, restart
+                    ? new String[] {"global_action_restart", "global_action_reboot"}
+                    : new String[] {"global_action_power_off"});
+            if (chosen != null && chosen.performAction(AccessibilityNodeInfo.ACTION_CLICK)) return true;
+        }
+        AccessibilityNodeInfo first = actions.get(0);
+        return first.isFocused() || first.performAction(AccessibilityNodeInfo.ACTION_FOCUS);
+    }
+
+    /** The button whose text is one of the framework's own labels for it, in the TV's language. */
+    private static AccessibilityNodeInfo findAction(java.util.List<AccessibilityNodeInfo> actions, String[] names) {
+        android.content.res.Resources system = android.content.res.Resources.getSystem();
+        for (String name : names) {
+            int id = system.getIdentifier(name, "string", "android");
+            if (id == 0) continue;
+            String label = system.getString(id).trim();
+            for (AccessibilityNodeInfo action : actions) {
+                if (label.equalsIgnoreCase(text(action).trim())) return action;
+            }
+        }
+        return null;
+    }
+
+    /** The text of a node, or of the first descendant that has some (the label under a button's icon). */
+    private static String text(AccessibilityNodeInfo node) {
+        if (node.getText() != null && node.getText().length() > 0) return node.getText().toString();
+        if (node.getContentDescription() != null && node.getContentDescription().length() > 0) {
+            return node.getContentDescription().toString();
+        }
+        for (int i = 0; i < node.getChildCount(); i++) {
+            AccessibilityNodeInfo child = node.getChild(i);
+            if (child == null) continue;
+            String found = text(child);
+            if (!found.isEmpty()) return found;
+        }
+        return "";
+    }
+
+    /** Focusable, clickable nodes with nothing focusable inside them: the buttons, not the panel around them. */
+    private static boolean collectActions(AccessibilityNodeInfo node, java.util.List<AccessibilityNodeInfo> out) {
+        boolean any = false;
+        for (int i = 0; i < node.getChildCount(); i++) {
+            AccessibilityNodeInfo child = node.getChild(i);
+            if (child == null) continue;
+            boolean inner = collectActions(child, out);
+            if (!inner && child.isFocusable() && child.isClickable() && child.isVisibleToUser()) {
+                out.add(child);
+                inner = true;
+            }
+            any |= inner;
+        }
+        return any;
     }
 
     static boolean powerOnRedirect(String liveTv, CharSequence pkg, long now, long armedUntil) {

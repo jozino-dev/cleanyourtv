@@ -51,7 +51,8 @@ Launcher sa riadi jazykom TV alebo tým, ktorý zvolíte v jeho nastaveniach (sl
 | **Sklenený vzhľad** | Pruh docku a vlastné dlaždice launchera ako matné sklo, rovnako ako horné tlačidlá | `AppAdapter.GlassTile` |
 
 Povolenia: `INTERNET` (počasie, hľadanie lokalít, obrázky Bing) a `READ_MEDIA_IMAGES` (obrázky z TV alebo USB kľúča,
-vypýta sa pri prvom použití). Pôvodný launcher nemá ani jedno, preto ide o fork a nie o pull request.
+vypýta sa pri prvom použití); služba tlačidla Domov smie čítať aj systémové okno vypnutia, ktoré otvorí, aby v ňom
+stlačila Reštartovať alebo Vypnúť. Pôvodný launcher nemá ani jedno, preto ide o fork a nie o pull request.
 
 ## Nastavenie tohto TV
 
@@ -104,6 +105,7 @@ takže vždy rastie. Nastavenia launchera ukazujú nainštalovanú.
 |---|---|---|
 | 3.6-oled818.1 | 36001 | Prvé číslované vydanie: slovenský launcher, meniny, počasie a predpoveď, dlaždice Pozadie a Šetrič, poradie dlaždíc, oprava tlačidiel Philips, aplikácie z USB disku po prebudení, Knižnica aplikácií |
 | 3.6-oled818.2 | 36002 | Nastavenia na TV (meniny, počasie, lokality, jazyk), úprava lokalít, aktualizovať teraz, pridávanie a mazanie tapiet na TV, obrazovky počasia a menín v slovenčine, češtine a angličtine |
+| 3.6-oled818.3 | 36003 | Reštartovať/Vypnúť v menu Nastavení (podržať OK na Nastavenia) ako sklenené menu ovládateľné ovládačom; systémové okno Philips sa šípkami ovládať nedalo |
 
 ## Hotovo
 

@@ -49,7 +49,8 @@ above are in English, [README.sk.md](README.sk.md) has them in Slovak.
 | **Glass look** | Dock band and the launcher's own tiles as frosted glass, like the top buttons | `AppAdapter.GlassTile` |
 
 Permissions: `INTERNET` (weather, place search, Bing pictures) and `READ_MEDIA_IMAGES` (pictures from the TV or a USB
-stick, asked on first use). The original launcher has neither, which is why this is a fork and not a pull request.
+stick, asked on first use); the Home button service may also read the system power dialog it opens, to press
+Restart or Power off in it. The original launcher has neither, which is why this is a fork and not a pull request.
 
 ## This TV's setup
 
@@ -102,6 +103,7 @@ only grows. Launcher settings shows the installed one.
 |---|---|---|
 | 3.6-oled818.1 | 36001 | First numbered release: Slovak launcher, name days, weather and forecast, wallpaper and screensaver tiles, tile order, Philips button fix, USB-disk apps after standby, App library |
 | 3.6-oled818.2 | 36002 | Settings on the TV (name days, weather, places, language), editable forecast places, refresh now, wallpapers added and removed on the TV, weather and name-day screens in Slovak, Czech and English |
+| 3.6-oled818.3 | 36003 | Restart/Power off in the Settings menu (hold OK on Settings) as a glass menu that works with the remote; the Philips power dialog could not be used with the arrows |
 
 ## Done
 
