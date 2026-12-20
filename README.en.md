@@ -112,6 +112,11 @@ Wallpapers from the computer: `tools\wallpaper_prep.py --size 1920x1080 --qualit
 --gradient 0.45 <photos> <theme>\wallpapers`, then `tools\theme.ps1 -TvHost <tv ip> <theme>`. Pushing a theme replaces
 the wallpapers on the TV and force-stops the launcher: switch its Home button service off and on again afterwards.
 
+This TV's wallpapers: 56 Bing pictures of the day, listed with their photographers in
+[`docs/fork/wallpapers.md`](docs/fork/wallpapers.md). The pictures are not in the repository (each is © its
+photographer); `tools\venv\Scripts\python.exe -I docs\fork\get_wallpapers.py work\theme-bing-hq` downloads them from Bing
+and prepares them as the TV has them, then `tools\theme.ps1 -TvHost <tv ip> work\theme-bing-hq`.
+
 ## Undo
 
 - One app: TV Settings > Apps > See all apps > the app > Enable.

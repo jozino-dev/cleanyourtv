@@ -113,6 +113,11 @@ Tapety z počítača: `tools\wallpaper_prep.py --size 1920x1080 --quality 92 --m
 0.45 <fotky> <téma>\wallpapers`, potom `tools\theme.ps1 -TvHost <ip televízora> <téma>`. Nahratie témy nahradí tapety
 na TV a launcher vynútene zastaví: službu tlačidla Domov potom vypnite a znova zapnite.
 
+Tapety tohto TV: 56 obrázkov dňa Bing, zoznam s autormi je v [`docs/fork/wallpapers.md`](docs/fork/wallpapers.md).
+Obrázky v repozitári nie sú (autorské práva fotografov); `tools\venv\Scripts\python.exe -I docs\fork\get_wallpapers.py
+work\theme-bing-hq` ich stiahne z Bing a pripraví rovnako ako v TV, potom `tools\theme.ps1 -TvHost <ip televízora>
+work\theme-bing-hq`.
+
 ## Vrátenie späť
 
 - Jedna aplikácia: Nastavenia TV > Aplikácie > Zobraziť všetky aplikácie > aplikácia > Zapnúť.
