@@ -27,7 +27,7 @@
         android:id="@+id/slideInfo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="56dp"
+        android:layout_margin="30dp"
         android:orientation="vertical">
 
         <TextView
@@ -35,7 +35,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="#FFFFFFFF"
-            android:textSize="84sp"
+            android:textSize="56sp"
             android:fontFamily="@string/font_light"
             android:letterSpacing="-0.02"
             android:includeFontPadding="false" />
@@ -46,23 +46,23 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:textColor="#FFFFFFFF"
-            android:textSize="24sp"
+            android:textSize="17sp"
             android:fontFamily="@string/font_regular" />
 
         <LinearLayout
             android:id="@+id/slideWeather"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="6dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:visibility="gone">
 
             <ImageView
                 android:id="@+id/slideWeatherIcon"
-                android:layout_width="34dp"
-                android:layout_height="34dp"
-                android:layout_marginEnd="10dp"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="8dp"
                 android:importantForAccessibility="no" />
 
             <TextView
@@ -70,7 +70,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="#FFFFFFFF"
-                android:textSize="24sp"
+                android:textSize="17sp"
                 android:fontFamily="@string/font_regular" />
         </LinearLayout>
 
@@ -80,7 +80,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:textColor="#E6FFFFFF"
-            android:textSize="18sp"
+            android:textSize="14sp"
             android:fontFamily="@string/font_regular"
             android:visibility="gone" />
     </LinearLayout>

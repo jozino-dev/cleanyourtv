@@ -11,6 +11,7 @@ import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.os.Build;
 import android.graphics.Outline;
 import android.graphics.PixelFormat;
 import android.graphics.Rect;
@@ -552,8 +553,15 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             h.card.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, e.backdrop));
         }
         // Fork philips-oled818: the launcher's own tiles (Wallpaper, Screensaver) are frosted glass, not a dark card.
-        if (e.banner == null && ctx.getPackageName().equals(e.pkg)) {
+        boolean glass = e.banner == null && ctx.getPackageName().equals(e.pkg);
+        if (glass) {
             h.card.setBackground(new GlassTile(ctx.getResources().getDisplayMetrics().density));
+        }
+        // A focused tile is lifted with translationZ; behind see-through glass its shadow shows as offset rectangles,
+        // so glass tiles cast none.
+        if (Build.VERSION.SDK_INT >= 28) {
+            h.card.setOutlineAmbientShadowColor(glass ? Color.TRANSPARENT : Color.BLACK);
+            h.card.setOutlineSpotShadowColor(glass ? Color.TRANSPARENT : Color.BLACK);
         }
         if (e.banner != null) {
             h.icon.setImageDrawable(null);

@@ -122,6 +122,7 @@ takže vždy rastie. Nastavenia launchera ukazujú nainštalovanú.
 | 3.6-oled818.2 | 36002 | Nastavenia na TV (meniny, počasie, lokality, jazyk), úprava lokalít, aktualizovať teraz, pridávanie a mazanie tapiet na TV, obrazovky počasia a menín v slovenčine, češtine a angličtine |
 | 3.6-oled818.3 | 36003 | Reštartovať / Vypnúť v menu Nastavení (podržať OK na Nastavenia) ako sklenené menu ovládateľné ovládačom; systémové okno Philips sa šípkami ovládať nedalo |
 | 3.6-oled818.4 | 36004 | Šetrič Prezentácia tapiet pre OLED: tapety každých 30 s v náhodnom poradí bez opakovania, pomalé priblíženie, čas, dátum a počasie v rohu, ktorý sa mení s obrázkom |
+| 3.6-oled818.5 | 36005 | Šetrič: menší text bližšie k rohu, teplota v riadku počasia („11 °C Zamračené“); zvýraznené dlaždice Pozadie a Šetrič bez obdĺžnikov (tieň cez sklo) |
 
 ## Hotovo
 

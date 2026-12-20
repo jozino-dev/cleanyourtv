@@ -121,6 +121,7 @@ only grows. Launcher settings shows the installed one.
 | 3.6-oled818.2 | 36002 | Settings on the TV (name days, weather, places, language), editable forecast places, refresh now, wallpapers added and removed on the TV, weather and name-day screens in Slovak, Czech and English |
 | 3.6-oled818.3 | 36003 | Restart / Power off in the Settings menu (hold OK on Settings) as a glass menu that works with the remote; the Philips power dialog could not be used with the arrows |
 | 3.6-oled818.4 | 36004 | Wallpaper slideshow screensaver for OLED: a wallpaper every 30 s in a shuffled order without repeats, a slow zoom, the time, date and weather in a corner that changes with each picture |
+| 3.6-oled818.5 | 36005 | Screensaver: smaller text nearer the corner, the temperature in the weather line ("11 °C Zamračené"); the focused Wallpaper and Screensaver tiles without rectangles (their shadow showed through the glass) |
 
 ## Done
 

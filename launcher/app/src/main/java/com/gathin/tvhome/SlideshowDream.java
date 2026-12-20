@@ -106,7 +106,7 @@ public class SlideshowDream extends DreamService {
         feels = findViewById(R.id.slideFeels);
         weatherRow = findViewById(R.id.slideWeather);
         weatherIcon = findViewById(R.id.slideWeatherIcon);
-        for (TextView t : new TextView[]{time, date, sky, feels}) t.setShadowLayer(10f, 0f, 2f, 0xD9000000);
+        for (TextView t : new TextView[]{time, date, sky, feels}) t.setShadowLayer(7f, 0f, 2f, 0xD9000000);
         weatherIcon.setAlpha(0.95f);
 
         locale = getResources().getConfiguration().getLocales().get(0);
@@ -256,9 +256,8 @@ public class SlideshowDream extends DreamService {
                 if (result != null) {
                     weatherAt = SystemClock.elapsedRealtime();
                     weatherIcon.setImageResource(Weather.icon(result.code, result.day));
-                    String condition = Weather.sky(this, result.code);
-                    sky.setText(capitalize(condition));
-                    sky.setVisibility(condition.isEmpty() ? View.GONE : View.VISIBLE);
+                    String condition = capitalize(Weather.sky(this, result.code));
+                    sky.setText(condition.isEmpty() ? result.temp + " °C" : result.temp + " °C  " + condition);
                     feels.setText(capitalize(String.format(getString(R.string.weather_feels), result.feels + " °C")));
                 }
                 boolean fresh = weatherAt != 0 && SystemClock.elapsedRealtime() - weatherAt < WEATHER_STALE_MS;
