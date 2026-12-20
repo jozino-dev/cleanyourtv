@@ -156,6 +156,29 @@ final class Weather {
         }, "weather").start();
     }
 
+    /** The current reading the slideshow screensaver shows: WMO code, day or night, and feels-like °C. */
+    static final class Now {
+        final int code;
+        final boolean day;
+        final long feels;
+
+        Now(int code, boolean day, long feels) {
+            this.code = code;
+            this.day = day;
+            this.feels = feels;
+        }
+    }
+
+    /** One blocking read of the current weather; call off the main thread. Throws on any failure. */
+    static Now current(double lat, double lon) throws Exception {
+        JSONObject now = new JSONObject(get(String.format(Locale.US,
+                "https://api.open-meteo.com/v1/forecast?latitude=%.4f&longitude=%.4f"
+                        + "&current=apparent_temperature,weather_code,is_day&timezone=auto&models=icon_seamless",
+                lat, lon))).getJSONObject("current");
+        return new Now(now.optInt("weather_code", -1), now.optInt("is_day", 1) == 1,
+                Math.round(now.getDouble("apparent_temperature")));
+    }
+
     static String get(String address) throws Exception {
         HttpURLConnection http = (HttpURLConnection) new URL(address).openConnection();
         http.setConnectTimeout(8000);

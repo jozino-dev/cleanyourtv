@@ -21,6 +21,7 @@
     <string name="cant_open">Nedá sa otvoriť: %1$s</string>
     <string name="date_format">EEEE d. MMMM</string>
     <string name="dream_name">Hodiny</string>
+    <string name="dream_slideshow_name">Prezentácia tapiet</string>
     <string name="vpn">VPN</string>
     <string name="vpn_off">VPN vypnutá</string>
     <string name="home_settings">Predvolená domovská obrazovka</string>

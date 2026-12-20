@@ -252,6 +252,19 @@
             </intent-filter>
         </service>
 
+        <!-- Fork philips-oled818: the wallpapers as a slideshow with the time, date and weather in a moving corner.
+             `settings put secure screensaver_components com.gathin.tvhome/.SlideshowDream` over adb. -->
+        <service
+            android:name=".SlideshowDream"
+            android:label="@string/dream_slideshow_name"
+            android:exported="true"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+
         <!-- tools/theme.sh writes the theme through this where the shell can't reach Android/data;
              see ThemeProvider. WRITE_SECURE_SETTINGS: the adb shell has it, ordinary apps don't. -->
         <provider

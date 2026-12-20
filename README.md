@@ -53,6 +53,7 @@ Launcher sa riadi jazykom TV alebo tým, ktorý zvolíte v jeho nastaveniach (sl
 | **Nastavenia na TV** | Nastavenia launchera (podržať OK na Nastavenia): Meniny zap/vyp, Počasie zap/vyp, Lokality počasia, Jazyk (podľa TV, slovenčina, čeština, angličtina) a nainštalovaná verzia | `LauncherSettingsActivity.java`, `ForkPrefs.java` |
 | **Lokality počasia** | Pridať (hľadanie podľa názvu vo verejnom zozname miest Open-Meteo), posunúť, dať na prvé miesto, odstrániť; prvá lokalita je počasie na Home | `WeatherPlacesActivity.java` |
 | **Dlaždica Pozadie** | Náhľady všetkých tapiet: vybraná ostane natrvalo, alebo „Striedať automaticky“. Pridať **obrázok dňa Bing** (z posledných 8) alebo obrázok **z TV či USB kľúča**; podržaním OK tapetu odstránite. Nové obrázky sa spracujú rovnako ako tie z počítača (1920×1080, jas 0,7, dole tmavšie, JPEG 92) | `WallpaperPickerActivity.java`, `PhotoBrowserActivity.java`, `WallpaperPrep.java` |
+| **Šetrič Prezentácia tapiet** | Pre OLED: tapety ako prezentácia, nový obrázok každých 30 s v náhodnom poradí bez opakovania, kým sa neukážu všetky, s pomalým priblížením a prelínaním. V rohu čas, dátum („Nedeľa, 20.12.2026“), počasie a pocitová teplota, bielo s tieňom; s každým obrázkom v inom rohu | `SlideshowDream.java`, `SlideshowOrder.java` |
 | **Dlaždica Šetrič** | Hneď spustí šetrič zvolený v Nastaveniach TV | `DreamNowActivity.java` |
 | **Knižnica aplikácií** | Všetky nainštalované aplikácie; OK otvorí, podržanie OK pridá na Home. Aj na tlačidle Aplikácie na ovládači | `config.xml` (`app_library`) |
 | **Aplikácie z USB disku po prebudení** | TV v pohotovosti vypína napájanie USB; aplikácie z USB disku (používaného ako interná pamäť) sa na Home vrátia samé, keď sa disk znova pripojí | `MainActivity.java` |
@@ -73,7 +74,10 @@ stlačila Reštartovať alebo Vypnúť. Pôvodný launcher nemá ani jedno, pret
   [`docs/fork/debloat-65oled818.txt`](docs/fork/debloat-65oled818.txt), vychádza z
   [`examples/philips-google-tv-ta1`](examples/philips-google-tv-ta1/).
 - **Ponechané**: HDMI a vstupy, ovládač a Bluetooth, Google Asistent, Chromecast, AirPlay, aktualizácie firmvéru,
-  USB/DLNA prehrávač, Ambilight, zvuk Mimi, šetrič, prehliadač Vewd.
+  USB/DLNA prehrávač, Ambilight, zvuk Mimi, prehliadač Vewd.
+- **Šetrič**: Prezentácia tapiet z launchera namiesto Google Ambient, spustí sa po 5 minútach nečinnosti
+  (`settings put secure screensaver_components com.gathin.tvhome/.SlideshowDream`,
+  `settings put system screen_off_timeout 300000`).
 - **Pamäť**: aktualizácie zakázaných aplikácií YouTube, Prime Video, Vewd a Rakuten odstránené z internej pamäte,
   IMPlayer, Spotify a Twitch presunuté na USB disk.
 - **Launcher** nainštalovaný ako Home so službou `HomeKeyService`; pôvodný launcher Google TV a sprievodca nastavením
@@ -117,6 +121,7 @@ takže vždy rastie. Nastavenia launchera ukazujú nainštalovanú.
 | 3.6-oled818.1 | 36001 | Prvé číslované vydanie: slovenský launcher, meniny, počasie a predpoveď, dlaždice Pozadie a Šetrič, poradie dlaždíc, oprava tlačidiel Philips, aplikácie z USB disku po prebudení, Knižnica aplikácií |
 | 3.6-oled818.2 | 36002 | Nastavenia na TV (meniny, počasie, lokality, jazyk), úprava lokalít, aktualizovať teraz, pridávanie a mazanie tapiet na TV, obrazovky počasia a menín v slovenčine, češtine a angličtine |
 | 3.6-oled818.3 | 36003 | Reštartovať / Vypnúť v menu Nastavení (podržať OK na Nastavenia) ako sklenené menu ovládateľné ovládačom; systémové okno Philips sa šípkami ovládať nedalo |
+| 3.6-oled818.4 | 36004 | Šetrič Prezentácia tapiet pre OLED: tapety každých 30 s v náhodnom poradí bez opakovania, pomalé priblíženie, čas, dátum a počasie v rohu, ktorý sa mení s obrázkom |
 
 ## Hotovo
 

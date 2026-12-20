@@ -52,6 +52,7 @@ above are in English, [README.md](README.md) has them in Slovak.
 | **Settings on the TV** | Launcher settings (hold OK on Settings): Name days on/off, Weather on/off, Forecast places, Language (the TV's, Slovak, Czech, English) and the installed version | `LauncherSettingsActivity.java`, `ForkPrefs.java` |
 | **Forecast places** | Add (search by name in Open-Meteo's public list of places), move, make first, remove; the first place is the weather on Home | `WeatherPlacesActivity.java` |
 | **Wallpaper tile** | Previews of all wallpapers: pick one to keep it, or "Rotate automatically". Add **Bing's picture of the day** (one of the last 8) or a picture **from the TV or a USB stick**; hold OK on a wallpaper to remove it. New pictures are prepared like the ones from the computer (1920×1080, brightness 0.7, darker towards the bottom, JPEG 92) | `WallpaperPickerActivity.java`, `PhotoBrowserActivity.java`, `WallpaperPrep.java` |
+| **Wallpaper slideshow screensaver** | For OLED: the wallpapers as a slideshow, a new picture every 30 s in a shuffled order that shows them all before any repeats, with a slow zoom and a cross-fade. The time, the date ("Nedeľa, 20.12.2026"), the weather and the feels-like temperature sit in a corner, white with a shadow, in another corner with every picture | `SlideshowDream.java`, `SlideshowOrder.java` |
 | **Screensaver tile** | Starts the screensaver chosen in TV Settings at once | `DreamNowActivity.java` |
 | **App library** | Every installed app; OK opens it, hold OK adds it to Home. Also on the remote's Apps button | `config.xml` (`app_library`) |
 | **USB-disk apps after standby** | The TV cuts USB power in standby; apps on the USB disk (used as internal storage) come back on Home by themselves when the disk mounts again | `MainActivity.java` |
@@ -72,7 +73,10 @@ Restart or Power off in it. The original launcher has neither, which is why this
   [`docs/fork/debloat-65oled818.txt`](docs/fork/debloat-65oled818.txt), based on
   [`examples/philips-google-tv-ta1`](examples/philips-google-tv-ta1/).
 - **Kept**: HDMI and inputs, remote and Bluetooth, Google Assistant, Chromecast, AirPlay, firmware updates, the
-  USB/DLNA player, Ambilight, Mimi sound, the screensaver, the Vewd browser.
+  USB/DLNA player, Ambilight, Mimi sound, the Vewd browser.
+- **Screensaver**: the launcher's Wallpaper slideshow instead of Google Ambient, after 5 minutes idle
+  (`settings put secure screensaver_components com.gathin.tvhome/.SlideshowDream`,
+  `settings put system screen_off_timeout 300000`).
 - **Storage**: the updates of the disabled YouTube, Prime Video, Vewd and Rakuten apps removed from internal storage,
   IMPlayer, Spotify and Twitch moved to the USB disk.
 - **Launcher** installed as Home with `HomeKeyService`; Google TV's own launcher and setup wizard stay enabled (the
@@ -116,6 +120,7 @@ only grows. Launcher settings shows the installed one.
 | 3.6-oled818.1 | 36001 | First numbered release: Slovak launcher, name days, weather and forecast, wallpaper and screensaver tiles, tile order, Philips button fix, USB-disk apps after standby, App library |
 | 3.6-oled818.2 | 36002 | Settings on the TV (name days, weather, places, language), editable forecast places, refresh now, wallpapers added and removed on the TV, weather and name-day screens in Slovak, Czech and English |
 | 3.6-oled818.3 | 36003 | Restart / Power off in the Settings menu (hold OK on Settings) as a glass menu that works with the remote; the Philips power dialog could not be used with the arrows |
+| 3.6-oled818.4 | 36004 | Wallpaper slideshow screensaver for OLED: a wallpaper every 30 s in a shuffled order without repeats, a slow zoom, the time, date and weather in a corner that changes with each picture |
 
 ## Done
 
