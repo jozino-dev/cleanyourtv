@@ -9,6 +9,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.provider.Settings;
 import android.service.dreams.DreamService;
 import android.text.format.DateFormat;
 import android.util.DisplayMetrics;
@@ -200,16 +201,27 @@ public class SlideshowDream extends DreamService {
         view.setAlpha(0f);
         view.bringToFront();
         info.bringToFront();
-        view.animate().alpha(1f).setDuration(FADE_MS).start();
-        // The zoom runs from the start of the fade in to the end of the fade out, so the picture never stands still.
+        view.animate().alpha(1f).setDuration(real(FADE_MS)).start();
+        // The zoom runs from the start of the fade in past the end of the next fade (the next picture can come a
+        // little late while it decodes), so the picture never stands still.
         if (zooms[next] != null) zooms[next].cancel();
         zooms[next] = ObjectAnimator.ofPropertyValuesHolder(view,
                 PropertyValuesHolder.ofFloat(View.SCALE_X, 1f, ZOOM),
                 PropertyValuesHolder.ofFloat(View.SCALE_Y, 1f, ZOOM));
-        zooms[next].setDuration(SLIDE_MS + 2 * FADE_MS);
+        zooms[next].setDuration(real(SLIDE_MS + 3 * FADE_MS));
         zooms[next].setInterpolator(new LinearInterpolator());
         zooms[next].start();
         front = next;
+    }
+
+    /**
+     * Animator time for {@code ms} of real time. Android shortens every animation by the "Animator duration scale"
+     * developer setting (0.6 on the 65OLED818), which ended the 34 s zoom after 20 s and left the picture still for
+     * the rest of its turn. At 0 (animations off) the zoom jumps to its end and the picture stays still.
+     */
+    private long real(long ms) {
+        float scale = Settings.Global.getFloat(getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE, 1f);
+        return scale > 0f ? (long) (ms / scale) : ms;
     }
 
     /** Fade the text out, place it in another corner and fade it back in. */
@@ -223,12 +235,12 @@ public class SlideshowDream extends DreamService {
             lp.gravity = (right ? Gravity.END : Gravity.START) | (bottom ? Gravity.BOTTOM : Gravity.TOP);
             info.setLayoutParams(lp);
             info.setGravity(right ? Gravity.END : Gravity.START);
-            info.animate().alpha(1f).setDuration(1200).start();
+            info.animate().alpha(1f).setDuration(real(1200)).start();
         };
         if (first) {
             apply.run();
         } else {
-            info.animate().alpha(0f).setDuration(800).withEndAction(apply).start();
+            info.animate().alpha(0f).setDuration(real(800)).withEndAction(apply).start();
         }
     }
 

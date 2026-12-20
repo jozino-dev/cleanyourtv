@@ -136,6 +136,7 @@ only grows. Launcher settings shows the installed one.
 | 3.6-oled818.3 | 36003 | Restart / Power off in the Settings menu (hold OK on Settings) as a glass menu that works with the remote; the Philips power dialog could not be used with the arrows |
 | 3.6-oled818.4 | 36004 | Wallpaper slideshow screensaver for OLED: a wallpaper every 30 s in a shuffled order without repeats, a slow zoom, the time, date and weather in a corner that changes with each picture |
 | 3.6-oled818.5 | 36005 | Screensaver: smaller text nearer the corner, the temperature in the weather line ("11 °C Zamračené"); the focused Wallpaper and Screensaver tiles without rectangles (their shadow showed through the glass) |
+| 3.6-oled818.6 | 36006 | Screensaver: the zoom runs for the picture's whole turn; the TV's animator duration scale is 0.6, so it used to end after 20 s and leave the picture still |
 
 ## Done
 
