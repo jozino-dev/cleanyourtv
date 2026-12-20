@@ -32,6 +32,15 @@ above are in English, [README.md](README.md) has them in Slovak.
 | **Wallpaper** (the Wallpaper tile) | **Bing picture of the day** (Wallpaper > + Bing picture of the day) |
 | ![Wallpaper options: rotate, Bing, from the TV or a USB stick](docs/fork/wallpaper-en.jpg) | ![The last 8 Bing pictures of the day](docs/fork/wallpaper-bing-en.jpg) |
 
+**Wallpaper slideshow screensaver** (starts after 5 minutes, at once with the Screensaver tile): the wallpapers
+cross-fade every 30 s and slowly zoom in, and the time, date and weather move to another corner with every picture,
+so nothing burns into the OLED panel. Shown here in Slovak.
+
+![Screensaver: a wallpaper with the time, date, weather and feels-like temperature in a corner](docs/fork/screensaver-sk.jpg)
+
+Wallpaper in the screensaver screenshot: Bing picture of the day for 10 August 2026, *Whytecliff Park, West Vancouver,
+Canada*, © Aolin Chen/Getty Images.
+
 - **Top**: greeting, clock and date; today's **name day** under the date; the **weather** under the clock (icon,
   temperature, condition, feels-like, max/min). Right: Inputs, Ethernet/Wi-Fi and Settings.
 - **Dock**: Kodi, Netflix, YouTube (SmartTube with the YouTube look), IMPlayer, Spotify, Twitch, on a frosted glass band.

@@ -32,6 +32,15 @@ Launcher sa riadi jazykom TV alebo tým, ktorý zvolíte v jeho nastaveniach (sl
 | **Pozadie** (dlaždica Pozadie) | **Obrázok dňa Bing** (Pozadie > + Obrázok dňa Bing) |
 | ![Voľby tapety: striedať, Bing, z TV alebo USB kľúča](docs/fork/wallpaper-sk.jpg) | ![Posledných 8 obrázkov dňa Bing](docs/fork/wallpaper-bing-sk.jpg) |
 
+**Šetrič Prezentácia tapiet** (spustí sa po 5 minútach, hneď dlaždicou Šetrič obrazovky): tapety sa každých 30 s
+prelínajú a pomaly približujú, čas, dátum a počasie sa s každým obrázkom presunú do iného rohu, aby sa OLED panel
+nevypaľoval.
+
+![Šetrič: tapeta, v rohu čas, dátum, počasie a pocitová teplota](docs/fork/screensaver-sk.jpg)
+
+Tapeta na screenshote šetriča: obrázok dňa Bing z 10. 8. 2026, *Whytecliff Park, West Vancouver, Canada*, © Aolin
+Chen/Getty Images.
+
 - **Hore**: pozdrav, hodiny a dátum; pod dátumom dnešné **meniny**; pod hodinami **počasie** (ikona, teplota, stav,
   pocitová teplota, max/min). Vpravo Vstupy, Ethernet/Wi-Fi a Nastavenia.
 - **Dock**: Kodi, Netflix, YouTube (SmartTube so vzhľadom YouTube), IMPlayer, Spotify, Twitch, na pruhu z matného skla.
